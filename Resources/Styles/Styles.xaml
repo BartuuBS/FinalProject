@@ -59,11 +59,14 @@
         <Setter Property="TextColor" Value="{StaticResource MidnightViolet}" />
     </Style>
  
-    <!-- Texts in the bottom bar -->
-    <Style x:Key="NavLabel" TargetType="Label" BasedOn="{StaticResource MutedText}">
-        <Setter Property="FontSize" Value="15" />
-        <Setter Property="HorizontalOptions" Value="Center" />
-        <Setter Property="VerticalOptions" Value="Center" />
+    <!-- Bold text on a card like the remaining calories -->
+    <Style x:Key="CardTextBold" TargetType="Label" BasedOn="{StaticResource CardText}">
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+ 
+    <!-- The bigger number on the home page cards -->
+    <Style x:Key="DashboardValue" TargetType="Label" BasedOn="{StaticResource CardValue}">
+        <Setter Property="FontSize" Value="32" />
     </Style>
  
     <!-- Cards -->
@@ -73,6 +76,11 @@
         <Setter Property="StrokeThickness" Value="0" />
         <Setter Property="StrokeShape" Value="RoundRectangle 14" />
         <Setter Property="Padding" Value="16" />
+    </Style>
+ 
+    <!-- Cards on the home page with more space inside -->
+    <Style x:Key="DashboardCard" TargetType="Border" BasedOn="{StaticResource SummaryCard}">
+        <Setter Property="Padding" Value="20" />
     </Style>
  
     <Style x:Key="FormCard" TargetType="Border" BasedOn="{StaticResource SummaryCard}">
@@ -111,14 +119,13 @@
         <Setter Property="FontFamily" Value="OpenSansRegular" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontAttributes" Value="Bold" />
-        <Setter Property="TextColor" Value="{StaticResource PureWhite}" />
+        <Setter Property="TextColor" Value="{StaticResource MidnightViolet}" />
         <Setter Property="BackgroundColor" Value="{StaticResource SageGreen}" />
         <Setter Property="CornerRadius" Value="10" />
         <Setter Property="HeightRequest" Value="48" />
     </Style>
  
     <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
-        <Setter Property="TextColor" Value="{StaticResource MidnightViolet}" />
         <Setter Property="BackgroundColor" Value="{StaticResource FrozenWater}" />
     </Style>
  
@@ -131,7 +138,23 @@
         <Setter Property="Padding" Value="8,0" />
     </Style>
  
-    <!-- Buttons in the bottom bar that look like NavLabel but can be tapped -->
+    <!-- Bottom bar -->
+ 
+    <Style x:Key="NavBar" TargetType="Grid">
+        <Setter Property="BackgroundColor" Value="{StaticResource NavigationBackground}" />
+        <Setter Property="HeightRequest" Value="65" />
+    </Style>
+ 
+    <!-- Thin line between two buttons -->
+    <Style x:Key="NavDivider" TargetType="BoxView">
+        <Setter Property="BackgroundColor" Value="{StaticResource PureWhite}" />
+        <Setter Property="WidthRequest" Value="1" />
+        <Setter Property="HeightRequest" Value="60" />
+        <Setter Property="Opacity" Value="0.7" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
     <Style x:Key="NavButton" TargetType="Button">
         <Setter Property="FontFamily" Value="OpenSansRegular" />
         <Setter Property="FontSize" Value="15" />

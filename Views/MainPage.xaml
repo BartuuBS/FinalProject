@@ -20,14 +20,13 @@
                 <!-- daily summary -->
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Daily Summary" Style="{StaticResource SectionTitle}" />
-                    <Border Padding="20" Style="{StaticResource SummaryCard}">
+                    <Border Style="{StaticResource DashboardCard}">
                         <VerticalStackLayout Spacing="12">
-                            <Label Text="Calories" Style="{StaticResource BaseLabel}" />
+                            <Label Text="Calories" Style="{StaticResource CardText}" />
                             <Label
                                 x:Name="CaloriesLabel"
                                 Text="{Binding CaloriesText}"
-                                FontSize="32"
-                                Style="{StaticResource CardValue}" />
+                                Style="{StaticResource DashboardValue}" />
                             <Label
                                 x:Name="CalorieGoalLabel"
                                 Text="{Binding CalorieGoalText}"
@@ -39,8 +38,7 @@
                             <Label
                                 x:Name="CaloriesRemainingLabel"
                                 Text="{Binding CaloriesRemainingText}"
-                                FontAttributes="Bold"
-                                Style="{StaticResource BaseLabel}" />
+                                Style="{StaticResource CardTextBold}" />
                         </VerticalStackLayout>
                     </Border>
                 </VerticalStackLayout>
@@ -48,13 +46,12 @@
                 <!-- protein -->
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Protein" Style="{StaticResource SectionTitle}" />
-                    <Border Padding="20" Style="{StaticResource SummaryCard}">
+                    <Border Style="{StaticResource DashboardCard}">
                         <VerticalStackLayout Spacing="12">
                             <Label
                                 x:Name="ProteinLabel"
                                 Text="{Binding ProteinText}"
-                                FontSize="32"
-                                Style="{StaticResource CardValue}" />
+                                Style="{StaticResource DashboardValue}" />
                             <Label
                                 x:Name="ProteinGoalLabel"
                                 Text="{Binding ProteinGoalText}"
@@ -66,8 +63,7 @@
                             <Label
                                 x:Name="ProteinRemainingLabel"
                                 Text="{Binding ProteinRemainingText}"
-                                FontAttributes="Bold"
-                                Style="{StaticResource BaseLabel}" />
+                                Style="{StaticResource CardTextBold}" />
                         </VerticalStackLayout>
                     </Border>
                 </VerticalStackLayout>
@@ -96,9 +92,8 @@
         <!-- navbar -->
         <Grid
             Grid.Row="1"
-            BackgroundColor="{StaticResource NavigationBackground}"
-            HeightRequest="65"
-            ColumnDefinitions="*,1,*,1,*,1,*">
+            ColumnDefinitions="*,1,*,1,*,1,*"
+            Style="{StaticResource NavBar}">
 
             <!-- home button -->
             <Button
@@ -107,14 +102,7 @@
                 Clicked="OnHomeClicked"
                 Style="{StaticResource NavButton}" />
             <!-- divider line -->
-            <BoxView
-                Grid.Column="1"
-                WidthRequest="1"
-                HeightRequest="60"
-                BackgroundColor="{StaticResource PureWhite}"
-                Opacity="0.7"
-                VerticalOptions="Center"
-                HorizontalOptions="Center" />
+            <BoxView Grid.Column="1" Style="{StaticResource NavDivider}" />
             <!-- nutrition button -->
             <Button
                 Grid.Column="2"
@@ -122,14 +110,7 @@
                 Clicked="OnNutritionClicked"
                 Style="{StaticResource NavButton}" />
             <!-- divider line -->
-            <BoxView
-                Grid.Column="3"
-                WidthRequest="1"
-                HeightRequest="60"
-                BackgroundColor="{StaticResource PureWhite}"
-                Opacity="0.7"
-                VerticalOptions="Center"
-                HorizontalOptions="Center" />
+            <BoxView Grid.Column="3" Style="{StaticResource NavDivider}" />
             <!-- workout button -->
             <Button
                 Grid.Column="4"
@@ -137,14 +118,7 @@
                 Clicked="OnWorkoutClicked"
                 Style="{StaticResource NavButton}" />
             <!-- divider line -->
-            <BoxView
-                Grid.Column="5"
-                WidthRequest="1"
-                HeightRequest="60"
-                BackgroundColor="{StaticResource PureWhite}"
-                Opacity="0.7"
-                VerticalOptions="Center"
-                HorizontalOptions="Center" />
+            <BoxView Grid.Column="5" Style="{StaticResource NavDivider}" />
             <!-- profile button -->
             <Button
                 Grid.Column="6"

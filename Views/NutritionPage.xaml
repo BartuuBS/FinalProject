@@ -29,7 +29,7 @@
                     <!-- nutrition summary -->
                     <Border Style="{StaticResource SummaryCard}">
                         <VerticalStackLayout Spacing="6">
-                            <Label Text="Today's Calories" Style="{StaticResource BaseLabel}" />
+                            <Label Text="Today's Calories" Style="{StaticResource CardText}" />
                             <Label
                                 x:Name="CaloriesTotalLabel"
                                 Text="{Binding CaloriesTotalText}"
@@ -41,8 +41,7 @@
                             <Label
                                 x:Name="CaloriesRemainingLabel"
                                 Text="{Binding CaloriesRemainingText}"
-                                FontAttributes="Bold"
-                                Style="{StaticResource BaseLabel}" />
+                                Style="{StaticResource CardTextBold}" />
                         </VerticalStackLayout>
                     </Border>
 
@@ -128,9 +127,8 @@
         <!-- navbar -->
         <Grid
             Grid.Row="1"
-            BackgroundColor="{StaticResource NavigationBackground}"
-            HeightRequest="65"
-            ColumnDefinitions="*,1,*,1,*,1,*">
+            ColumnDefinitions="*,1,*,1,*,1,*"
+            Style="{StaticResource NavBar}">
 
             <!-- home button -->
             <Button
@@ -139,14 +137,7 @@
                 Clicked="OnHomeClicked"
                 Style="{StaticResource NavButton}" />
             <!-- divider line -->
-            <BoxView
-                Grid.Column="1"
-                WidthRequest="1"
-                HeightRequest="60"
-                BackgroundColor="{StaticResource PureWhite}"
-                Opacity="0.7"
-                VerticalOptions="Center"
-                HorizontalOptions="Center" />
+            <BoxView Grid.Column="1" Style="{StaticResource NavDivider}" />
             <!-- nutrition button -->
             <Button
                 Grid.Column="2"
@@ -154,14 +145,7 @@
                 Clicked="OnNutritionClicked"
                 Style="{StaticResource NavButton}" />
             <!-- divider line -->
-            <BoxView
-                Grid.Column="3"
-                WidthRequest="1"
-                HeightRequest="60"
-                BackgroundColor="{StaticResource PureWhite}"
-                Opacity="0.7"
-                VerticalOptions="Center"
-                HorizontalOptions="Center" />
+            <BoxView Grid.Column="3" Style="{StaticResource NavDivider}" />
             <!-- workout button -->
             <Button
                 Grid.Column="4"
@@ -169,14 +153,7 @@
                 Clicked="OnWorkoutClicked"
                 Style="{StaticResource NavButton}" />
             <!-- divider line -->
-            <BoxView
-                Grid.Column="5"
-                WidthRequest="1"
-                HeightRequest="60"
-                BackgroundColor="{StaticResource PureWhite}"
-                Opacity="0.7"
-                VerticalOptions="Center"
-                HorizontalOptions="Center" />
+            <BoxView Grid.Column="5" Style="{StaticResource NavDivider}" />
             <!-- profile button -->
             <Button
                 Grid.Column="6"
