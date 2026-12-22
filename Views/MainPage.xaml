@@ -15,40 +15,51 @@
                     <Label Text="FitTrack" Style="{StaticResource PageTitle}" />
                 </VerticalStackLayout>
 
-                <!-- daily summary (placeholder values for now) -->
+                <!-- daily summary: filled in MainPage.xaml.cs -->
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Daily Summary" Style="{StaticResource SectionTitle}" />
                     <Border Padding="20" Style="{StaticResource SummaryCard}">
                         <VerticalStackLayout Spacing="12">
                             <Label Text="Calories" Style="{StaticResource BaseLabel}" />
                             <Label
-                                Text="1450 kcal"
+                                x:Name="CaloriesLabel"
+                                Text="0 kcal"
                                 FontSize="32"
                                 Style="{StaticResource CardValue}" />
-                            <Label Text="of 2000 kcal" Style="{StaticResource CardText}" />
+                            <Label
+                                x:Name="CalorieGoalLabel"
+                                Style="{StaticResource CardText}" />
                             <ProgressBar
-                                Progress="0.725"
+                                x:Name="CaloriesProgress"
+                                Progress="0"
                                 Style="{StaticResource SummaryProgress}" />
                             <Label
-                                Text="550 kcal remaining"
+                                x:Name="CaloriesRemainingLabel"
                                 FontAttributes="Bold"
                                 Style="{StaticResource BaseLabel}" />
                         </VerticalStackLayout>
                     </Border>
                 </VerticalStackLayout>
 
-                <!-- protein (placeholder values for now) -->
+                <!-- protein: filled in MainPage.xaml.cs -->
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Protein" Style="{StaticResource SectionTitle}" />
                     <Border Padding="20" Style="{StaticResource SummaryCard}">
                         <VerticalStackLayout Spacing="12">
-                            <Label Text="85 g" FontSize="32" Style="{StaticResource CardValue}" />
-                            <Label Text="of 136 g" Style="{StaticResource CardText}" />
+                            <Label
+                                x:Name="ProteinLabel"
+                                Text="0 g"
+                                FontSize="32"
+                                Style="{StaticResource CardValue}" />
+                            <Label
+                                x:Name="ProteinGoalLabel"
+                                Style="{StaticResource CardText}" />
                             <ProgressBar
-                                Progress="0.625"
+                                x:Name="ProteinProgress"
+                                Progress="0"
                                 Style="{StaticResource SummaryProgress}" />
                             <Label
-                                Text="51 g remaining"
+                                x:Name="ProteinRemainingLabel"
                                 FontAttributes="Bold"
                                 Style="{StaticResource BaseLabel}" />
                         </VerticalStackLayout>

@@ -10,6 +10,9 @@ public partial class AppShell : Shell
         InitializeComponent();
 
         // ===== pages that need the database =====
+        DashboardShellContent.ContentTemplate =
+            new DataTemplate(() => new MainPage(repository));
+
         NutritionShellContent.ContentTemplate =
             new DataTemplate(() => new NutritionPage(repository));
 

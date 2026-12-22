@@ -16,14 +16,20 @@
                     <Label Text="Track your daily nutrition" Style="{StaticResource MutedText}" />
                 </VerticalStackLayout>
 
-                <!-- nutrition summary -->
+                <!-- nutrition summary: filled in NutritionPage.xaml.cs -->
                 <Border Style="{StaticResource SummaryCard}">
                     <VerticalStackLayout Spacing="6">
                         <Label Text="Today's Calories" Style="{StaticResource BaseLabel}" />
-                        <Label Text="1450 kcal" Style="{StaticResource CardValue}" />
-                        <ProgressBar Progress="0.725" Style="{StaticResource SummaryProgress}" />
                         <Label
-                            Text="550 kcal remaining"
+                            x:Name="CaloriesTotalLabel"
+                            Text="0 kcal"
+                            Style="{StaticResource CardValue}" />
+                        <ProgressBar
+                            x:Name="CaloriesProgress"
+                            Progress="0"
+                            Style="{StaticResource SummaryProgress}" />
+                        <Label
+                            x:Name="CaloriesRemainingLabel"
                             FontAttributes="Bold"
                             Style="{StaticResource BaseLabel}" />
                     </VerticalStackLayout>

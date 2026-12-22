@@ -6,6 +6,7 @@
     Title="FitTrack">
 
     <ShellContent
+        x:Name="DashboardShellContent"
         Title="Dashboard"
         ContentTemplate="{DataTemplate views:MainPage}"
         Route="MainPage" />

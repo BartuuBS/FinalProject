@@ -30,6 +30,8 @@ public partial class NutritionPage : ContentPage
             .Where(f => f.Date.Date == DateTime.Today)
             .ToList();
 
+        await UpdateSummaryAsync(todaysFoods);
+
         FoodList.Children.Clear();
 
         if (todaysFoods.Count == 0)
@@ -46,6 +48,29 @@ public partial class NutritionPage : ContentPage
         {
             FoodList.Children.Add(CreateFoodRow(food));
         }
+    }
+
+    // ===== fill the calorie card at the top =====
+    private async Task UpdateSummaryAsync(List<FoodEntry> todaysFoods)
+    {
+        double calories = todaysFoods.Sum(f => f.Calories);
+        CaloriesTotalLabel.Text = $"{calories:0.#} kcal";
+
+        var profile = await _repository.GetUserProfileAsync();
+
+        // no profile yet: there is no goal to compare with
+        if (profile == null)
+        {
+            CaloriesRemainingLabel.Text = "Set your goal in Profile";
+            return;
+        }
+
+        CaloriesProgress.Progress = Math.Min(calories / profile.CalorieGoal, 1);
+
+        if (calories > profile.CalorieGoal)
+            CaloriesRemainingLabel.Text = $"{calories - profile.CalorieGoal:0.#} kcal over goal";
+        else
+            CaloriesRemainingLabel.Text = $"{profile.CalorieGoal - calories:0.#} kcal remaining";
     }
 
     // ===== one row of the list: text on the left, delete on the right =====
