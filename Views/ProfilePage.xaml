@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BartuBaturSevindikFinalProject.Views.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Profile">
+
+    <!-- main layout -->
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="22,24" Spacing="16">
+
+                <!-- header -->
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Profile" Style="{StaticResource PageTitle}" />
+                    <Label Text="Your information and daily goals" Style="{StaticResource MutedText}" />
+                </VerticalStackLayout>
+
+                <!-- personal info -->
+                <Label Text="Personal Information" Style="{StaticResource SectionTitle}" />
+                <Border Style="{StaticResource FormCard}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Name" Style="{StaticResource CardText}" />
+                        <Entry
+                            x:Name="NameEntry"
+                            Placeholder="Your name"
+                            Style="{StaticResource FormEntry}" />
+                        <Label Text="Age" Style="{StaticResource CardText}" />
+                        <Entry
+                            x:Name="AgeEntry"
+                            Placeholder="Years"
+                            Keyboard="Numeric"
+                            Style="{StaticResource FormEntry}" />
+                        <Label Text="Height" Style="{StaticResource CardText}" />
+                        <Entry
+                            x:Name="HeightEntry"
+                            Placeholder="cm"
+                            Keyboard="Numeric"
+                            Style="{StaticResource FormEntry}" />
+                        <Label Text="Weight" Style="{StaticResource CardText}" />
+                        <Entry
+                            x:Name="WeightEntry"
+                            Placeholder="kg"
+                            Keyboard="Numeric"
+                            Style="{StaticResource FormEntry}" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- daily goals -->
+                <Label Text="Daily Goals" Style="{StaticResource SectionTitle}" />
+                <Border Style="{StaticResource FormCard}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Calorie goal" Style="{StaticResource CardText}" />
+                        <Entry
+                            x:Name="CalorieGoalEntry"
+                            Placeholder="kcal"
+                            Keyboard="Numeric"
+                            Style="{StaticResource FormEntry}" />
+
+                        <Label Text="Protein goal" Style="{StaticResource CardText}" />
+                        <Entry
+                            x:Name="ProteinGoalEntry"
+                            Placeholder="g"
+                            Keyboard="Numeric"
+                            Style="{StaticResource FormEntry}" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- save profile -->
+                <Button
+                    x:Name="SaveProfileButton"
+                    Text="Save Profile"
+                    Style="{StaticResource PrimaryButton}" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- navbar -->
+        <Grid
+            Grid.Row="1"
+            BackgroundColor="{StaticResource NavigationBackground}"
+            HeightRequest="65"
+            ColumnDefinitions="*,1,*">
+
+            <!-- home -->
+            <Label Grid.Column="0" Text="Home Page" Style="{StaticResource NavLabel}" />
+            <BoxView
+                Grid.Column="1"
+                WidthRequest="1"
+                HeightRequest="60"
+                BackgroundColor="{StaticResource PureWhite}"
+                Opacity="0.7"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
+            <Label Grid.Column="2" Text="Profile" Style="{StaticResource NavLabel}" />
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,159 +1,93 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-
 <ContentPage
     x:Class="BartuBaturSevindikFinalProject.Views.MainPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    BackgroundColor="#170A29"
     Title="Home Page">
-
+ 
     <Grid RowDefinitions="*,Auto">
         <ScrollView Grid.Row="0">
             <VerticalStackLayout Padding="24,30" Spacing="26">
-
+ 
                 <!-- header -->
                 <VerticalStackLayout Spacing="5">
-                    <Label
-                        Text="FitTrack"
-                        FontSize="30"
-                        FontAttributes="Bold"
-                        TextColor="#DAFFEF" />
+                    <Label Text="FitTrack" Style="{StaticResource PageTitle}" />
                 </VerticalStackLayout>
-
+ 
                 <!-- daily sum -->
                 <VerticalStackLayout Spacing="12">
-                    <Label
-                        Text="Daily Summary"
-                        FontSize="20"
-                        FontAttributes="Bold"
-                        TextColor="#FFFFFF" />
-                    <Border
-                        BackgroundColor="#60935D"
-                        StrokeThickness="0"
-                        Padding="20"
-                        StrokeShape="RoundRectangle 14">
+                    <Label Text="Daily Summary" Style="{StaticResource SectionTitle}" />
+                    <Border Padding="20" Style="{StaticResource SummaryCard}">
                         <VerticalStackLayout Spacing="12">
-                            <Label
-                                Text="Calories"
-                                FontSize="15"
-                                TextColor="#DAFFEF" />
+                            <Label Text="Calories" Style="{StaticResource BaseLabel}" />
                             <Label
                                 Text="1450 kcal"
                                 FontSize="32"
-                                FontAttributes="Bold"
-                                TextColor="#170A29" />
-                            <Label
-                                Text="of 2000 kcal"
-                                FontSize="13"
-                                TextColor="#170A29" />
+                                Style="{StaticResource CardValue}" />
+                            <Label Text="of 2000 kcal" Style="{StaticResource CardText}" />
                             <ProgressBar
                                 Progress="0.725"
-                                ProgressColor="#DAFFEF"
-                                BackgroundColor="#A6979C"
-                                HeightRequest="8" />
+                                Style="{StaticResource SummaryProgress}" />
                             <Label
                                 Text="550 kcal remaining"
-                                FontSize="14"
                                 FontAttributes="Bold"
-                                TextColor="#DAFFEF" />
+                                Style="{StaticResource BaseLabel}" />
                         </VerticalStackLayout>
                     </Border>
                 </VerticalStackLayout>
-
+ 
                 <!-- protein -->
                 <VerticalStackLayout Spacing="12">
-                    <Label
-                        Text="Protein"
-                        FontSize="20"
-                        FontAttributes="Bold"
-                        TextColor="#FFFFFF" />
-                    <Border
-                        BackgroundColor="#FF78C673"
-                        StrokeThickness="0"
-                        Padding="20"
-                        StrokeShape="RoundRectangle 14">
+                    <Label Text="Protein" Style="{StaticResource SectionTitle}" />
+                    <Border Padding="20" Style="{StaticResource SummaryCard}">
                         <VerticalStackLayout Spacing="12">
-                            <Label
-                                Text="85 g"
-                                FontSize="32"
-                                FontAttributes="Bold"
-                                TextColor="#170A29" />
-                            <Label
-                                Text="of 136 g"
-                                FontSize="13"
-                                TextColor="#170A29" />
+                            <Label Text="85 g" FontSize="32" Style="{StaticResource CardValue}" />
+                            <Label Text="of 136 g" Style="{StaticResource CardText}" />
                             <ProgressBar
                                 Progress="0.625"
-                                ProgressColor="#DAFFEF"
-                                BackgroundColor="#A6979C"
-                                HeightRequest="8" />
+                                Style="{StaticResource SummaryProgress}" />
                             <Label
                                 Text="51 g remaining"
-                                FontSize="14"
                                 FontAttributes="Bold"
-                                TextColor="#DAFFEF" />
+                                Style="{StaticResource BaseLabel}" />
                         </VerticalStackLayout>
                     </Border>
                 </VerticalStackLayout>
                 <!-- quick access -->
                 <VerticalStackLayout Spacing="12">
-                    <Label
-                        Text="Quick Access"
-                        FontSize="20"
-                        FontAttributes="Bold"
-                        TextColor="#FFFFFF" />
+                    <Label Text="Quick Access" Style="{StaticResource SectionTitle}" />
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                         <Button
                             Grid.Column="0"
                             Text="Nutrition"
-                            BackgroundColor="#DAFFEF"
-                            TextColor="#170A29"
-                            FontAttributes="Bold"
-                            CornerRadius="10"
-                            HeightRequest="50" />
+                            Style="{StaticResource AccentButton}" />
                         <Button
                             Grid.Column="1"
                             Text="Workout"
-                            BackgroundColor="#60935D"
-                            TextColor="#FFFFFF"
-                            FontAttributes="Bold"
-                            CornerRadius="10"
-                            HeightRequest="50" />
+                            Style="{StaticResource PrimaryButton}" />
                     </Grid>
                 </VerticalStackLayout>
             </VerticalStackLayout>
         </ScrollView>
-
+ 
         <!-- navbar -->
         <Grid
             Grid.Row="1"
-            BackgroundColor="#FF040208"
-            Padding="0"
+            BackgroundColor="{StaticResource NavigationBackground}"
             HeightRequest="65"
             ColumnDefinitions="*,1,*">
-
-            <Label
-                Grid.Column="0"
-                Text="Home Page"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                TextColor="#A6979C"
-                FontSize="15" />
+ 
+            <Label Grid.Column="0" Text="Home Page" Style="{StaticResource NavLabel}" />
             <BoxView
                 Grid.Column="1"
                 WidthRequest="1"
                 HeightRequest="60"
-                BackgroundColor="#FFFFFF"
+                BackgroundColor="{StaticResource PureWhite}"
                 Opacity="0.7"
                 VerticalOptions="Center"
                 HorizontalOptions="Center" />
-            <Label
-                Grid.Column="2"
-                Text="Profile"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                TextColor="#A6979C"
-                FontSize="15" />
+            <Label Grid.Column="2" Text="Profile" Style="{StaticResource NavLabel}" />
         </Grid>
     </Grid>
 </ContentPage>
+ 

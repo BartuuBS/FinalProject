@@ -3,160 +3,91 @@
     x:Class="BartuBaturSevindikFinalProject.Views.WorkoutPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    BackgroundColor="#170A29"
     Title="Workout">
 
+    <!-- main layout -->
     <Grid RowDefinitions="*,Auto">
-
         <ScrollView Grid.Row="0">
             <VerticalStackLayout Padding="22,24" Spacing="16">
 
+                <!-- header -->
                 <VerticalStackLayout Spacing="4">
-                    <Label
-                        Text="Workout"
-                        FontSize="30"
-                        FontAttributes="Bold"
-                        TextColor="#DAFFEF" />
+                    <Label Text="Workout" Style="{StaticResource PageTitle}" />
 
-                    <Label
-                        Text="Track your training sessions"
-                        FontSize="14"
-                        TextColor="#A6979C" />
+                    <Label Text="Track your training sessions" Style="{StaticResource MutedText}" />
                 </VerticalStackLayout>
 
-                <Border
-                    BackgroundColor="#60935D"
-                    Padding="16"
-                    StrokeThickness="0"
-                    StrokeShape="RoundRectangle 14">
-
+                <!-- workout summary -->
+                <Border Style="{StaticResource SummaryCard}">
                     <VerticalStackLayout Spacing="6">
-                        <Label
-                            Text="Today's Workout"
-                            FontSize="14"
-                            TextColor="#DAFFEF" />
-
+                        <Label Text="Today's Workout" Style="{StaticResource BaseLabel}" />
+                        <!-- exercise count -->
                         <Label
                             x:Name="WorkoutCountLabel"
                             Text="0 exercises"
-                            FontSize="28"
-                            FontAttributes="Bold"
-                            TextColor="#170A29" />
-
+                            Style="{StaticResource CardValue}" />
                         <Label
                             Text="Keep pushing your limits!"
-                            FontSize="13"
-                            TextColor="#DAFFEF" />
+                            Style="{StaticResource BaseLabel}" />
                     </VerticalStackLayout>
                 </Border>
-
-                <Label
-                    Text="Add Exercise"
-                    FontSize="20"
-                    FontAttributes="Bold"
-                    TextColor="White" />
-
-                <Border
-                    BackgroundColor="#D3C0D2"
-                    Padding="16"
-                    StrokeThickness="0"
-                    StrokeShape="RoundRectangle 14">
-
+                <!-- add exercise -->
+                <Label Text="Add Exercise" Style="{StaticResource SectionTitle}" />
+                <Border Style="{StaticResource FormCard}">
                     <VerticalStackLayout Spacing="10">
-
                         <Entry
                             x:Name="ExerciseNameEntry"
                             Placeholder="Exercise name"
-                            PlaceholderColor="#777777"
-                            TextColor="#170A29"
-                            BackgroundColor="#FFFFFF"
-                            HeightRequest="48" />
-
+                            Style="{StaticResource FormEntry}" />
                         <Entry
                             x:Name="SetsEntry"
                             Placeholder="Number of sets"
                             Keyboard="Numeric"
-                            PlaceholderColor="#777777"
-                            TextColor="#170A29"
-                            BackgroundColor="#FFFFFF"
-                            HeightRequest="48" />
-
+                            Style="{StaticResource FormEntry}" />
                         <Entry
                             x:Name="RepsEntry"
                             Placeholder="Reps per set"
                             Keyboard="Numeric"
-                            PlaceholderColor="#777777"
-                            TextColor="#170A29"
-                            BackgroundColor="#FFFFFF"
-                            HeightRequest="48" />
-
+                            Style="{StaticResource FormEntry}" />
                         <Entry
                             x:Name="WeightEntry"
                             Placeholder="Weight (kg)"
                             Keyboard="Numeric"
-                            PlaceholderColor="#777777"
-                            TextColor="#170A29"
-                            BackgroundColor="#FFFFFF"
-                            HeightRequest="48" />
-
+                            Style="{StaticResource FormEntry}" />
                         <Button
                             Text="Add Exercise"
-                            BackgroundColor="#60935D"
-                            TextColor="#FFFFFF"
-                            FontAttributes="Bold"
-                            CornerRadius="10"
-                            HeightRequest="48"
-                            Clicked="OnAddExerciseClicked" />
-
+                            Clicked="OnAddExerciseClicked"
+                            Style="{StaticResource PrimaryButton}" />
                     </VerticalStackLayout>
                 </Border>
 
-                <Label
-                    Text="Today's Exercises"
-                    FontSize="20"
-                    FontAttributes="Bold"
-                    TextColor="White" />
-
+                <!-- today's exercises -->
+                <Label Text="Today's Exercises" Style="{StaticResource SectionTitle}" />
                 <VerticalStackLayout
                     x:Name="WorkoutList"
                     Spacing="10">
-
-                    <Label
-                        Text="No exercises added yet."
-                        TextColor="#A6979C"
-                        FontSize="14" />
-
+                    <Label Text="No exercises added yet." Style="{StaticResource MutedText}" />
                 </VerticalStackLayout>
-
             </VerticalStackLayout>
         </ScrollView>
+
+        <!-- navbar -->
         <Grid
             Grid.Row="1"
-            BackgroundColor="#FF040208"
+            BackgroundColor="{StaticResource NavigationBackground}"
             HeightRequest="65"
             ColumnDefinitions="*,1,*">
-            <Label
-                Grid.Column="0"
-                Text="Home Page"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                TextColor="#A6979C"
-                FontSize="15" />
+            <Label Grid.Column="0" Text="Home Page" Style="{StaticResource NavLabel}" />
             <BoxView
                 Grid.Column="1"
                 WidthRequest="1"
                 HeightRequest="60"
-                BackgroundColor="#FFFFFF"
+                BackgroundColor="{StaticResource PureWhite}"
                 Opacity="0.7"
                 VerticalOptions="Center"
                 HorizontalOptions="Center" />
-            <Label
-                Grid.Column="2"
-                Text="Profile"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                TextColor="#A6979C"
-                FontSize="15" />
+            <Label Grid.Column="2" Text="Profile" Style="{StaticResource NavLabel}" />
+
         </Grid>
     </Grid>
 </ContentPage>
