@@ -6,133 +6,177 @@
     BackgroundColor="#170A29"
     Title="Nutrition">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="22,24" Spacing="16">
-            <VerticalStackLayout Spacing="4">
-                <Label
-                    Text="Nutrition"
-                    FontSize="30"
-                    FontAttributes="Bold"
-                    TextColor="#DAFFEF" />
+    <Grid RowDefinitions="*,Auto">
 
-                <Label
-                    Text="Track your daily nutrition"
-                    FontSize="14"
-                    TextColor="#A6979C" />
-            </VerticalStackLayout>
-            <Border
-                BackgroundColor="#60935D"
-                Padding="16"
-                StrokeThickness="0"
-                StrokeShape="RoundRectangle 14">
-                <VerticalStackLayout Spacing="6">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="22,24" Spacing="16">
+
+                <VerticalStackLayout Spacing="4">
                     <Label
-                        Text="Today's Calories"
+                        Text="Nutrition"
+                        FontSize="30"
+                        FontAttributes="Bold"
+                        TextColor="#DAFFEF" />
+
+                    <Label
+                        Text="Track your daily nutrition"
                         FontSize="14"
-                        TextColor="#DAFFEF" />
-
-                    <Label
-                        Text="1450 kcal"
-                        FontSize="28"
-                        FontAttributes="Bold"
-                        TextColor="#170A29" />
-
-                    <ProgressBar
-                        Progress="0.725"
-                        ProgressColor="#DAFFEF"
-                        BackgroundColor="#A6979C"
-                        HeightRequest="7" />
-
-                    <Label
-                        Text="550 kcal remaining"
-                        FontSize="13"
-                        FontAttributes="Bold"
-                        TextColor="#DAFFEF" />
+                        TextColor="#A6979C" />
                 </VerticalStackLayout>
-            </Border>
 
-            <Label
-                Text="Add Food"
-                FontSize="20"
-                FontAttributes="Bold"
-                TextColor="White" />
+                <Border
+                    BackgroundColor="#60935D"
+                    Padding="16"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14">
 
-            <Border
-                BackgroundColor="#D3C0D2"
-                Padding="16"
-                StrokeThickness="0"
-                StrokeShape="RoundRectangle 14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            Text="Today's Calories"
+                            FontSize="14"
+                            TextColor="#DAFFEF" />
 
-                <VerticalStackLayout Spacing="10">
+                        <Label
+                            Text="1450 kcal"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#170A29" />
 
-                    <Entry
-                        x:Name="FoodNameEntry"
-                        Placeholder="Food name"
-                        PlaceholderColor="#777777"
-                        TextColor="#170A29"
-                        BackgroundColor="#FFFFFF"
-                        HeightRequest="48" />
+                        <ProgressBar
+                            Progress="0.725"
+                            ProgressColor="#DAFFEF"
+                            BackgroundColor="#A6979C"
+                            HeightRequest="7" />
 
-                    <Entry
-                        x:Name="CaloriesEntry"
-                        Placeholder="Calories (kcal)"
-                        Keyboard="Numeric"
-                        PlaceholderColor="#777777"
-                        TextColor="#170A29"
-                        BackgroundColor="#FFFFFF"
-                        HeightRequest="48" />
+                        <Label
+                            Text="550 kcal remaining"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            TextColor="#DAFFEF" />
+                    </VerticalStackLayout>
+                </Border>
 
-                    <Entry
-                        x:Name="ProteinEntry"
-                        Placeholder="Protein (g)"
-                        Keyboard="Numeric"
-                        PlaceholderColor="#777777"
-                        TextColor="#170A29"
-                        BackgroundColor="#FFFFFF"
-                        HeightRequest="48" />
-
-                    <Picker
-                        x:Name="MealPicker"
-                        Title="Select meal"
-                        TextColor="#170A29"
-                        TitleColor="#777777"
-                        BackgroundColor="#FFFFFF"
-                        HeightRequest="48">
-
-                        <Picker.Items>
-                            <x:String>Breakfast</x:String>
-                            <x:String>Lunch</x:String>
-                            <x:String>Dinner</x:String>
-                            <x:String>Snack</x:String>
-                        </Picker.Items>
-                    </Picker>
-
-                    <Button
-                        Text="Add Food"
-                        BackgroundColor="#60935D"
-                        TextColor="#FFFFFF"
-                        FontAttributes="Bold"
-                        CornerRadius="10"
-                        HeightRequest="48"
-                        Clicked="OnAddFoodClicked" />
-
-                </VerticalStackLayout>
-            </Border>
-
-            <Label
-                Text="Today's Food"
-                FontSize="20"
-                FontAttributes="Bold"
-                TextColor="White" />
-
-            <VerticalStackLayout
-                x:Name="FoodList"
-                Spacing="10">
                 <Label
-                    Text="No food entries yet."
-                    TextColor="#A6979C"
-                    FontSize="14" />
+                    Text="Add Food"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="White" />
+
+                <Border
+                    BackgroundColor="#D3C0D2"
+                    Padding="16"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14">
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Entry
+                            x:Name="FoodNameEntry"
+                            Placeholder="Food name"
+                            PlaceholderColor="#777777"
+                            TextColor="#170A29"
+                            BackgroundColor="#FFFFFF"
+                            HeightRequest="48" />
+
+                        <Entry
+                            x:Name="CaloriesEntry"
+                            Placeholder="Calories (kcal)"
+                            Keyboard="Numeric"
+                            PlaceholderColor="#777777"
+                            TextColor="#170A29"
+                            BackgroundColor="#FFFFFF"
+                            HeightRequest="48" />
+
+                        <Entry
+                            x:Name="ProteinEntry"
+                            Placeholder="Protein (g)"
+                            Keyboard="Numeric"
+                            PlaceholderColor="#777777"
+                            TextColor="#170A29"
+                            BackgroundColor="#FFFFFF"
+                            HeightRequest="48" />
+
+                        <Picker
+                            x:Name="MealPicker"
+                            Title="Select meal"
+                            TextColor="#170A29"
+                            TitleColor="#777777"
+                            BackgroundColor="#FFFFFF"
+                            HeightRequest="48">
+
+                            <Picker.Items>
+                                <x:String>Breakfast</x:String>
+                                <x:String>Lunch</x:String>
+                                <x:String>Dinner</x:String>
+                                <x:String>Snack</x:String>
+                            </Picker.Items>
+
+                        </Picker>
+
+                        <Button
+                            Text="Add Food"
+                            BackgroundColor="#60935D"
+                            TextColor="#FFFFFF"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="48"
+                            Clicked="OnAddFoodClicked" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label
+                    Text="Today's Food"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="White" />
+
+                <VerticalStackLayout
+                    x:Name="FoodList"
+                    Spacing="10">
+
+                    <Label
+                        Text="No food entries yet."
+                        TextColor="#A6979C"
+                        FontSize="14" />
+
+                </VerticalStackLayout>
+
             </VerticalStackLayout>
-        </VerticalStackLayout>
-    </ScrollView>
+        </ScrollView>
+
+        <Grid
+            Grid.Row="1"
+            BackgroundColor="#FF040208"
+            HeightRequest="65"
+            ColumnDefinitions="*,1,*">
+
+            <Label
+                Grid.Column="0"
+                Text="Home Page"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                TextColor="#A6979C"
+                FontSize="15" />
+
+            <BoxView
+                Grid.Column="1"
+                WidthRequest="1"
+                HeightRequest="60"
+                BackgroundColor="#FFFFFF"
+                Opacity="0.7"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
+
+            <Label
+                Grid.Column="2"
+                Text="Profile"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                TextColor="#A6979C"
+                FontSize="15" />
+
+        </Grid>
+
+    </Grid>
 </ContentPage>
