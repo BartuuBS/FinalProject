@@ -6,18 +6,15 @@
     Title="FitTrack">
 
     <ShellContent
-        x:Name="DashboardShellContent"
         Title="Dashboard"
         ContentTemplate="{DataTemplate views:MainPage}"
         Route="MainPage" />
 
     <ShellContent
-        x:Name="NutritionShellContent"
         Title="Nutrition"
         ContentTemplate="{DataTemplate views:NutritionPage}"
         Route="NutritionPage" />
     <ShellContent
-        x:Name="WorkoutShellContent"
         Title="Workout"
         ContentTemplate="{DataTemplate views:WorkoutPage}"
         Route="WorkoutPage" />

@@ -3,6 +3,8 @@
     x:Class="BartuBaturSevindikFinalProject.Views.MainPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BartuBaturSevindikFinalProject.ViewModels"
+    x:DataType="vm:MainPageViewModel"
     Title="Home Page">
 
     <!-- main layout with scrolling content on top and navbar at the bottom -->
@@ -15,7 +17,7 @@
                     <Label Text="FitTrack" Style="{StaticResource PageTitle}" />
                 </VerticalStackLayout>
 
-                <!-- daily summary filled from the code behind -->
+                <!-- daily summary -->
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Daily Summary" Style="{StaticResource SectionTitle}" />
                     <Border Padding="20" Style="{StaticResource SummaryCard}">
@@ -23,43 +25,47 @@
                             <Label Text="Calories" Style="{StaticResource BaseLabel}" />
                             <Label
                                 x:Name="CaloriesLabel"
-                                Text="0 kcal"
+                                Text="{Binding CaloriesText}"
                                 FontSize="32"
                                 Style="{StaticResource CardValue}" />
                             <Label
                                 x:Name="CalorieGoalLabel"
+                                Text="{Binding CalorieGoalText}"
                                 Style="{StaticResource CardText}" />
                             <ProgressBar
                                 x:Name="CaloriesProgress"
-                                Progress="0"
+                                Progress="{Binding CaloriesProgress}"
                                 Style="{StaticResource SummaryProgress}" />
                             <Label
                                 x:Name="CaloriesRemainingLabel"
+                                Text="{Binding CaloriesRemainingText}"
                                 FontAttributes="Bold"
                                 Style="{StaticResource BaseLabel}" />
                         </VerticalStackLayout>
                     </Border>
                 </VerticalStackLayout>
 
-                <!-- protein filled from the code behind -->
+                <!-- protein -->
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Protein" Style="{StaticResource SectionTitle}" />
                     <Border Padding="20" Style="{StaticResource SummaryCard}">
                         <VerticalStackLayout Spacing="12">
                             <Label
                                 x:Name="ProteinLabel"
-                                Text="0 g"
+                                Text="{Binding ProteinText}"
                                 FontSize="32"
                                 Style="{StaticResource CardValue}" />
                             <Label
                                 x:Name="ProteinGoalLabel"
+                                Text="{Binding ProteinGoalText}"
                                 Style="{StaticResource CardText}" />
                             <ProgressBar
                                 x:Name="ProteinProgress"
-                                Progress="0"
+                                Progress="{Binding ProteinProgress}"
                                 Style="{StaticResource SummaryProgress}" />
                             <Label
                                 x:Name="ProteinRemainingLabel"
+                                Text="{Binding ProteinRemainingText}"
                                 FontAttributes="Bold"
                                 Style="{StaticResource BaseLabel}" />
                         </VerticalStackLayout>

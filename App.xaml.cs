@@ -25,6 +25,6 @@ public partial class App : Application
     {
         await _repository.InitializeAsync();
 
-        window.Page = new AppShell(_repository);
+        window.Page = new AppShell();
     }
 }

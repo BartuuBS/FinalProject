@@ -9,4 +9,8 @@ public class FoodEntry
     public double Protein { get; set; }
     public string Meal { get; set; } = string.Empty;
     public DateTime Date { get; set; } = DateTime.Now;
+
+    // text for the list that is not saved to the database
+    [Ignore]
+    public string Details => $"{Name} - {Calories} kcal - {Protein} g protein ({Meal})";
 }

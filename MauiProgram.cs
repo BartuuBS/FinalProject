@@ -20,6 +20,18 @@ public static class MauiProgram
 		// database
 		builder.Services.AddSingleton<IFitTrackRepository, SqliteFitTrackRepository>();
 
+		// main page and its ViewModel
+		builder.Services.AddSingleton<MainPageViewModel>();
+		builder.Services.AddSingleton<MainPage>();
+
+		// nutrition page and its ViewModel
+		builder.Services.AddSingleton<NutritionPageViewModel>();
+		builder.Services.AddSingleton<NutritionPage>();
+
+		// workout page and its ViewModel
+		builder.Services.AddSingleton<WorkoutPageViewModel>();
+		builder.Services.AddSingleton<WorkoutPage>();
+
 		// profile page and its ViewModel
 		builder.Services.AddSingleton<ProfilePageViewModel>();
 		builder.Services.AddSingleton<ProfilePage>();

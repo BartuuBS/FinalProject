@@ -3,73 +3,112 @@
     x:Class="BartuBaturSevindikFinalProject.Views.WorkoutPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BartuBaturSevindikFinalProject.ViewModels"
+    xmlns:models="clr-namespace:BartuBaturSevindikFinalProject.Models"
+    x:DataType="vm:WorkoutPageViewModel"
     Title="Workout">
 
     <!-- main layout -->
     <Grid RowDefinitions="*,Auto">
-        <ScrollView Grid.Row="0">
-            <VerticalStackLayout Padding="22,24" Spacing="16">
+        <!-- the list scrolls the whole page and the form is its header -->
+        <CollectionView
+            Grid.Row="0"
+            x:Name="WorkoutList"
+            ItemsSource="{Binding Workouts}">
 
-                <!-- header -->
-                <VerticalStackLayout Spacing="4">
-                    <Label Text="Workout" Style="{StaticResource PageTitle}" />
+            <!-- everything above the list -->
+            <CollectionView.Header>
+                <VerticalStackLayout Padding="22,24,22,10" Spacing="16">
 
-                    <Label Text="Track your training sessions" Style="{StaticResource MutedText}" />
-                </VerticalStackLayout>
+                    <!-- header -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Workout" Style="{StaticResource PageTitle}" />
 
-                <!-- workout summary -->
-                <Border Style="{StaticResource SummaryCard}">
-                    <VerticalStackLayout Spacing="6">
-                        <Label Text="Today's Workout" Style="{StaticResource BaseLabel}" />
-                        <!-- exercise count -->
-                        <Label
-                            x:Name="WorkoutCountLabel"
-                            Text="0 exercises"
-                            Style="{StaticResource CardValue}" />
-                        <Label
-                            Text="Keep pushing your limits!"
-                            Style="{StaticResource BaseLabel}" />
+                        <Label Text="Track your training sessions" Style="{StaticResource MutedText}" />
                     </VerticalStackLayout>
-                </Border>
-                <!-- add exercise -->
-                <Label Text="Add Exercise" Style="{StaticResource SectionTitle}" />
-                <Border Style="{StaticResource FormCard}">
-                    <VerticalStackLayout Spacing="10">
-                        <Entry
-                            x:Name="ExerciseNameEntry"
-                            Placeholder="Exercise name"
-                            Style="{StaticResource FormEntry}" />
-                        <Entry
-                            x:Name="SetsEntry"
-                            Placeholder="Number of sets"
-                            Keyboard="Numeric"
-                            Style="{StaticResource FormEntry}" />
-                        <Entry
-                            x:Name="RepsEntry"
-                            Placeholder="Reps per set"
-                            Keyboard="Numeric"
-                            Style="{StaticResource FormEntry}" />
-                        <Entry
-                            x:Name="WeightEntry"
-                            Placeholder="Weight (kg)"
-                            Keyboard="Numeric"
-                            Style="{StaticResource FormEntry}" />
+
+                    <!-- workout summary -->
+                    <Border Style="{StaticResource SummaryCard}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Today's Workout" Style="{StaticResource BaseLabel}" />
+                            <!-- exercise count -->
+                            <Label
+                                x:Name="WorkoutCountLabel"
+                                Text="{Binding CountText}"
+                                Style="{StaticResource CardValue}" />
+                            <Label
+                                Text="Keep pushing your limits!"
+                                Style="{StaticResource BaseLabel}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <!-- add exercise -->
+                    <Label Text="Add Exercise" Style="{StaticResource SectionTitle}" />
+                    <Border Style="{StaticResource FormCard}">
+                        <VerticalStackLayout Spacing="10">
+                            <Entry
+                                x:Name="ExerciseNameEntry"
+                                Text="{Binding ExerciseName}"
+                                Placeholder="Exercise name"
+                                Style="{StaticResource FormEntry}" />
+                            <Entry
+                                x:Name="SetsEntry"
+                                Text="{Binding Sets}"
+                                Placeholder="Number of sets"
+                                Keyboard="Numeric"
+                                Style="{StaticResource FormEntry}" />
+                            <Entry
+                                x:Name="RepsEntry"
+                                Text="{Binding Reps}"
+                                Placeholder="Reps per set"
+                                Keyboard="Numeric"
+                                Style="{StaticResource FormEntry}" />
+                            <Entry
+                                x:Name="WeightEntry"
+                                Text="{Binding Weight}"
+                                Placeholder="Weight (kg)"
+                                Keyboard="Numeric"
+                                Style="{StaticResource FormEntry}" />
+                            <Button
+                                Text="Add Exercise"
+                                Command="{Binding AddCommand}"
+                                Style="{StaticResource PrimaryButton}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- status message for errors -->
+                    <Label
+                        Text="{Binding StatusMessage}"
+                        HorizontalOptions="Center"
+                        Style="{StaticResource BaseLabel}" />
+
+                    <!-- exercises of today -->
+                    <Label Text="Today's Exercises" Style="{StaticResource SectionTitle}" />
+                </VerticalStackLayout>
+            </CollectionView.Header>
+
+            <!-- shown when the list is empty -->
+            <CollectionView.EmptyView>
+                <Label Text="No exercises added yet." Margin="22,0" Style="{StaticResource MutedText}" />
+            </CollectionView.EmptyView>
+
+            <!-- one row of the list -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:WorkoutEntry">
+                    <Grid ColumnDefinitions="*,Auto" Padding="22,5">
+                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                            <Label Text="{Binding ExerciseName}" Style="{StaticResource BaseLabel}" />
+                            <Label Text="{Binding Details}" Style="{StaticResource BaseLabel}" />
+                        </VerticalStackLayout>
                         <Button
-                            Text="Add Exercise"
-                            Clicked="OnAddExerciseClicked"
-                            Style="{StaticResource PrimaryButton}" />
-                    </VerticalStackLayout>
-                </Border>
-
-                <!-- exercises of today -->
-                <Label Text="Today's Exercises" Style="{StaticResource SectionTitle}" />
-                <VerticalStackLayout
-                    x:Name="WorkoutList"
-                    Spacing="10">
-                    <Label Text="No exercises added yet." Style="{StaticResource MutedText}" />
-                </VerticalStackLayout>
-            </VerticalStackLayout>
-        </ScrollView>
+                            Grid.Column="1"
+                            Text="Delete"
+                            Clicked="OnDeleteClicked"
+                            CommandParameter="{Binding .}"
+                            Style="{StaticResource DeleteButton}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
 
         <!-- navbar -->
         <Grid
