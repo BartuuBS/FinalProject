@@ -5,13 +5,17 @@ public partial class NutritionPage : ContentPage
     {
         InitializeComponent();
     }
-    private async void OnAddFoodClicked(object sender, EventArgs e)
+    private async void OnAddFoodClicked(object? sender, EventArgs e)
     {
         string foodName = FoodNameEntry.Text;
         string caloriesText = CaloriesEntry.Text;
         string proteinText = ProteinEntry.Text;
-        string meal = MealPicker.SelectedItem?.ToString();
-
+        string? meal = MealPicker.SelectedItem?.ToString();
+        if (string.IsNullOrWhiteSpace(meal))
+        {
+            await DisplayAlertAsync("Warning", "Please select a meal.", "OK");
+            return;
+        }
         if (string.IsNullOrWhiteSpace(foodName) ||
             !double.TryParse(caloriesText, out double calories) ||
             !double.TryParse(proteinText, out double protein) ||
