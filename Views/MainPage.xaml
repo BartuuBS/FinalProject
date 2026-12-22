@@ -4,17 +4,18 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     Title="Home Page">
- 
+
+    <!-- main layout: scrolling content on top, navbar at the bottom -->
     <Grid RowDefinitions="*,Auto">
         <ScrollView Grid.Row="0">
             <VerticalStackLayout Padding="24,30" Spacing="26">
- 
+
                 <!-- header -->
                 <VerticalStackLayout Spacing="5">
                     <Label Text="FitTrack" Style="{StaticResource PageTitle}" />
                 </VerticalStackLayout>
- 
-                <!-- daily sum -->
+
+                <!-- daily summary (placeholder values for now) -->
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Daily Summary" Style="{StaticResource SectionTitle}" />
                     <Border Padding="20" Style="{StaticResource SummaryCard}">
@@ -35,8 +36,8 @@
                         </VerticalStackLayout>
                     </Border>
                 </VerticalStackLayout>
- 
-                <!-- protein -->
+
+                <!-- protein (placeholder values for now) -->
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Protein" Style="{StaticResource SectionTitle}" />
                     <Border Padding="20" Style="{StaticResource SummaryCard}">
@@ -53,31 +54,42 @@
                         </VerticalStackLayout>
                     </Border>
                 </VerticalStackLayout>
+
                 <!-- quick access -->
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Quick Access" Style="{StaticResource SectionTitle}" />
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <!-- opens NutritionPage -->
                         <Button
                             Grid.Column="0"
                             Text="Nutrition"
+                            Clicked="OnNutritionClicked"
                             Style="{StaticResource AccentButton}" />
+                        <!-- opens WorkoutPage -->
                         <Button
                             Grid.Column="1"
                             Text="Workout"
+                            Clicked="OnWorkoutClicked"
                             Style="{StaticResource PrimaryButton}" />
                     </Grid>
                 </VerticalStackLayout>
             </VerticalStackLayout>
         </ScrollView>
- 
+
         <!-- navbar -->
         <Grid
             Grid.Row="1"
             BackgroundColor="{StaticResource NavigationBackground}"
             HeightRequest="65"
-            ColumnDefinitions="*,1,*">
- 
-            <Label Grid.Column="0" Text="Home Page" Style="{StaticResource NavLabel}" />
+            ColumnDefinitions="*,1,*,1,*,1,*">
+
+            <!-- home button -->
+            <Button
+                Grid.Column="0"
+                Text="Home Page"
+                Clicked="OnHomeClicked"
+                Style="{StaticResource NavButton}" />
+            <!-- divider line -->
             <BoxView
                 Grid.Column="1"
                 WidthRequest="1"
@@ -86,8 +98,42 @@
                 Opacity="0.7"
                 VerticalOptions="Center"
                 HorizontalOptions="Center" />
-            <Label Grid.Column="2" Text="Profile" Style="{StaticResource NavLabel}" />
+            <!-- nutrition button -->
+            <Button
+                Grid.Column="2"
+                Text="Nutrition"
+                Clicked="OnNutritionClicked"
+                Style="{StaticResource NavButton}" />
+            <!-- divider line -->
+            <BoxView
+                Grid.Column="3"
+                WidthRequest="1"
+                HeightRequest="60"
+                BackgroundColor="{StaticResource PureWhite}"
+                Opacity="0.7"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
+            <!-- workout button -->
+            <Button
+                Grid.Column="4"
+                Text="Workout"
+                Clicked="OnWorkoutClicked"
+                Style="{StaticResource NavButton}" />
+            <!-- divider line -->
+            <BoxView
+                Grid.Column="5"
+                WidthRequest="1"
+                HeightRequest="60"
+                BackgroundColor="{StaticResource PureWhite}"
+                Opacity="0.7"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
+            <!-- profile button -->
+            <Button
+                Grid.Column="6"
+                Text="Profile"
+                Clicked="OnProfileClicked"
+                Style="{StaticResource NavButton}" />
         </Grid>
     </Grid>
 </ContentPage>
- 

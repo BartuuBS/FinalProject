@@ -1,16 +1,30 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using BartuBaturSevindikFinalProject.Services;
 
 namespace BartuBaturSevindikFinalProject;
 
 public partial class App : Application
 {
-	public App()
-	{
-		InitializeComponent();
-	}
+    private readonly IFitTrackRepository _repository;
 
-	protected override Window CreateWindow(IActivationState? activationState)
-	{
-		return new Window(new AppShell());
-	}
+    public App(IFitTrackRepository repository)
+    {
+        InitializeComponent();
+        _repository = repository;
+    }
+
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        var window = new Window(new ContentPage());
+
+        _ = InitializeAppAsync(window);
+
+        return window;
+    }
+
+    private async Task InitializeAppAsync(Window window)
+    {
+        await _repository.InitializeAsync();
+
+        window.Page = new AppShell(_repository);
+    }
 }

@@ -122,5 +122,23 @@
         <Setter Property="BackgroundColor" Value="{StaticResource FrozenWater}" />
     </Style>
  
+    <!-- Delete buttons in the food and exercise lists -->
+    <Style x:Key="DeleteButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{StaticResource Thistle}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="Padding" Value="8,0" />
+    </Style>
+ 
+    <!-- Buttons in the bottom bar: look like NavLabel, but can be tapped -->
+    <Style x:Key="NavButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{StaticResource LilacAsh}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+ 
 </ResourceDictionary>
  

@@ -84,8 +84,15 @@
             Grid.Row="1"
             BackgroundColor="{StaticResource NavigationBackground}"
             HeightRequest="65"
-            ColumnDefinitions="*,1,*">
-            <Label Grid.Column="0" Text="Home Page" Style="{StaticResource NavLabel}" />
+            ColumnDefinitions="*,1,*,1,*,1,*">
+
+            <!-- home button -->
+            <Button
+                Grid.Column="0"
+                Text="Home Page"
+                Clicked="OnHomeClicked"
+                Style="{StaticResource NavButton}" />
+            <!-- divider line -->
             <BoxView
                 Grid.Column="1"
                 WidthRequest="1"
@@ -94,8 +101,42 @@
                 Opacity="0.7"
                 VerticalOptions="Center"
                 HorizontalOptions="Center" />
-            <Label Grid.Column="2" Text="Profile" Style="{StaticResource NavLabel}" />
-
+            <!-- nutrition button -->
+            <Button
+                Grid.Column="2"
+                Text="Nutrition"
+                Clicked="OnNutritionClicked"
+                Style="{StaticResource NavButton}" />
+            <!-- divider line -->
+            <BoxView
+                Grid.Column="3"
+                WidthRequest="1"
+                HeightRequest="60"
+                BackgroundColor="{StaticResource PureWhite}"
+                Opacity="0.7"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
+            <!-- workout button -->
+            <Button
+                Grid.Column="4"
+                Text="Workout"
+                Clicked="OnWorkoutClicked"
+                Style="{StaticResource NavButton}" />
+            <!-- divider line -->
+            <BoxView
+                Grid.Column="5"
+                WidthRequest="1"
+                HeightRequest="60"
+                BackgroundColor="{StaticResource PureWhite}"
+                Opacity="0.7"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
+            <!-- profile button -->
+            <Button
+                Grid.Column="6"
+                Text="Profile"
+                Clicked="OnProfileClicked"
+                Style="{StaticResource NavButton}" />
         </Grid>
     </Grid>
 </ContentPage>
