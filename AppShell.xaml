@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="UTF-8" ?>
 <Shell
     x:Class="BartuBaturSevindikFinalProject.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -11,4 +10,12 @@
         ContentTemplate="{DataTemplate views:MainPage}"
         Route="MainPage" />
 
+    <ShellContent
+        Title="Nutrition"
+        ContentTemplate="{DataTemplate views:NutritionPage}"
+        Route="NutritionPage" />
+    <ShellContent
+        Title="Workout"
+        ContentTemplate="{DataTemplate views:WorkoutPage}"
+        Route="WorkoutPage" />
 </Shell>

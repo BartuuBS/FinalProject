@@ -10,5 +10,4 @@
             FontSize="30"
             HorizontalOptions="Center" />
     </VerticalStackLayout>
-
 </ContentPage>

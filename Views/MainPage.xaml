@@ -130,14 +130,14 @@
             BackgroundColor="#FF040208"
             Padding="0"
             HeightRequest="65"
-            ColumnDefinitions="*,1,*,1,*">
+            ColumnDefinitions="*,1,*">
+
             <Label
                 Grid.Column="0"
-                Text="Nutrition"
+                Text="Home Page"
                 HorizontalOptions="Center"
                 VerticalOptions="Center"
-                TextColor="#DAFFEF"
-                FontAttributes="Bold"
+                TextColor="#A6979C"
                 FontSize="15" />
             <BoxView
                 Grid.Column="1"
@@ -149,22 +149,7 @@
                 HorizontalOptions="Center" />
             <Label
                 Grid.Column="2"
-                Text="Home Page"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                TextColor="#A6979C"
-                FontSize="15" />
-            <BoxView
-                Grid.Column="3"
-                WidthRequest="1"
-                HeightRequest="60"
-                BackgroundColor="#FFFFFF"
-                Opacity="0.7"
-                VerticalOptions="Center"
-                HorizontalOptions="Center" />
-            <Label
-                Grid.Column="4"
-                Text="Workout"
+                Text="Profile"
                 HorizontalOptions="Center"
                 VerticalOptions="Center"
                 TextColor="#A6979C"
