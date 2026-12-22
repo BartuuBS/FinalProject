@@ -61,7 +61,7 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- today's exercises -->
+                <!-- exercises of today -->
                 <Label Text="Today's Exercises" Style="{StaticResource SectionTitle}" />
                 <VerticalStackLayout
                     x:Name="WorkoutList"

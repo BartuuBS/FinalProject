@@ -8,21 +8,21 @@ public partial class WorkoutPage : ContentPage
 {
     private readonly IFitTrackRepository _repository;
 
-    // ===== constructor =====
+    // constructor
     public WorkoutPage(IFitTrackRepository repository)
     {
         InitializeComponent();
         _repository = repository;
     }
 
-    // ===== runs every time the page is opened =====
+    // runs every time the page is opened
     protected override async void OnAppearing()
     {
         base.OnAppearing();
         await LoadWorkoutEntriesAsync();
     }
 
-    // ===== show today's exercises =====
+    // show the exercises of today
     private async Task LoadWorkoutEntriesAsync()
     {
         var allWorkouts = await _repository.GetWorkoutEntriesAsync();
@@ -49,7 +49,7 @@ public partial class WorkoutPage : ContentPage
         }
     }
 
-    // ===== one row of the list: text on the left, delete on the right =====
+    // one row of the list with text on the left and delete on the right
     private Grid CreateWorkoutRow(WorkoutEntry workout)
     {
         var label = new Label
@@ -79,10 +79,10 @@ public partial class WorkoutPage : ContentPage
         return row;
     }
 
-    // ===== delete button =====
+    // delete button
     private async Task DeleteWorkoutAsync(WorkoutEntry workout)
     {
-        // 1. ask first, a deleted entry cannot be brought back
+        // ask first because a deleted entry cannot be brought back
         bool confirmed = await DisplayAlertAsync(
             "Delete",
             $"Delete {workout.ExerciseName}?",
@@ -92,17 +92,17 @@ public partial class WorkoutPage : ContentPage
         if (!confirmed)
             return;
 
-        // 2. delete from the database, then refresh the list
+        // delete from the database and refresh the list
         await _repository.DeleteWorkoutEntryAsync(workout);
         await LoadWorkoutEntriesAsync();
     }
 
-    // ===== add exercise button =====
+    // add exercise button
     private async void OnAddExerciseClicked(object? sender, EventArgs e)
     {
         string? exerciseName = ExerciseNameEntry.Text;
 
-        // 1. check the inputs
+        // check the inputs
         if (string.IsNullOrWhiteSpace(exerciseName) ||
             !int.TryParse(SetsEntry.Text, out int sets) ||
             !int.TryParse(RepsEntry.Text, out int reps) ||
@@ -116,7 +116,7 @@ public partial class WorkoutPage : ContentPage
             return;
         }
 
-        // 2. save to the database
+        // save to the database
         var workout = new WorkoutEntry
         {
             ExerciseName = exerciseName,
@@ -127,17 +127,17 @@ public partial class WorkoutPage : ContentPage
         };
         await _repository.AddWorkoutEntryAsync(workout);
 
-        // 3. refresh the list and the counter
+        // refresh the list and the counter
         await LoadWorkoutEntriesAsync();
 
-        // 4. clear the form
+        // clear the form
         ExerciseNameEntry.Text = "";
         SetsEntry.Text = "";
         RepsEntry.Text = "";
         WeightEntry.Text = "";
     }
 
-    // ===== text to number: accepts both 72.5 and 72,5 =====
+    // turn text into a number and accept both dot and comma
     private static bool TryReadNumber(string? text, out double number)
     {
         return double.TryParse(
@@ -146,7 +146,7 @@ public partial class WorkoutPage : ContentPage
             out number);
     }
 
-    // ===== navbar buttons =====
+    // navbar buttons
     private async void OnHomeClicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("//MainPage");

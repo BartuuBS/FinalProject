@@ -6,24 +6,24 @@ public partial class MainPage : ContentPage
 {
     private readonly IFitTrackRepository _repository;
 
-    // ===== constructor =====
+    // constructor
     public MainPage(IFitTrackRepository repository)
     {
         InitializeComponent();
         _repository = repository;
     }
 
-    // ===== runs every time the page is opened =====
+    // runs every time the page is opened
     protected override async void OnAppearing()
     {
         base.OnAppearing();
         await LoadSummaryAsync();
     }
 
-    // ===== fill the calorie and protein cards =====
+    // fill the calorie and protein cards
     private async Task LoadSummaryAsync()
     {
-        // 1. add up today's food
+        // add up the food of today
         var allFoods = await _repository.GetFoodEntriesAsync();
         var todaysFoods = allFoods
             .Where(f => f.Date.Date == DateTime.Today)
@@ -35,10 +35,10 @@ public partial class MainPage : ContentPage
         CaloriesLabel.Text = $"{calories:0.#} kcal";
         ProteinLabel.Text = $"{protein:0.#} g";
 
-        // 2. read the goals from the profile
+        // read the goals from the profile
         var profile = await _repository.GetUserProfileAsync();
 
-        // no profile yet: there is no goal to compare with
+        // without a profile there is no goal to compare with
         if (profile == null)
         {
             CalorieGoalLabel.Text = "No goal yet";
@@ -48,7 +48,7 @@ public partial class MainPage : ContentPage
             return;
         }
 
-        // 3. compare the totals with the goals
+        // compare the totals with the goals
         CalorieGoalLabel.Text = $"of {profile.CalorieGoal:0.#} kcal";
         CaloriesProgress.Progress = Math.Min(calories / profile.CalorieGoal, 1);
         CaloriesRemainingLabel.Text = RemainingText(calories, profile.CalorieGoal, "kcal");
@@ -58,7 +58,7 @@ public partial class MainPage : ContentPage
         ProteinRemainingLabel.Text = RemainingText(protein, profile.ProteinGoal, "g");
     }
 
-    // ===== "550 kcal remaining" or "120 kcal over goal" =====
+    // text for the remaining amount or the amount over the goal
     private static string RemainingText(double total, double goal, string unit)
     {
         if (total > goal)
@@ -67,7 +67,7 @@ public partial class MainPage : ContentPage
         return $"{goal - total:0.#} {unit} remaining";
     }
  
-    // ===== quick access buttons =====
+    // quick access buttons
     private async void OnNutritionClicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("//NutritionPage");
@@ -78,7 +78,7 @@ public partial class MainPage : ContentPage
         await Shell.Current.GoToAsync("//WorkoutPage");
     }
  
-    // ===== navbar buttons =====
+    // navbar buttons
     private async void OnHomeClicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("//MainPage");

@@ -22,7 +22,6 @@
         ContentTemplate="{DataTemplate views:WorkoutPage}"
         Route="WorkoutPage" />
     <ShellContent
-        x:Name="ProfileShellContent"
         Title="Profile"
         ContentTemplate="{DataTemplate views:ProfilePage}"
         Route="ProfilePage" />

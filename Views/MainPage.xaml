@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     Title="Home Page">
 
-    <!-- main layout: scrolling content on top, navbar at the bottom -->
+    <!-- main layout with scrolling content on top and navbar at the bottom -->
     <Grid RowDefinitions="*,Auto">
         <ScrollView Grid.Row="0">
             <VerticalStackLayout Padding="24,30" Spacing="26">
@@ -15,7 +15,7 @@
                     <Label Text="FitTrack" Style="{StaticResource PageTitle}" />
                 </VerticalStackLayout>
 
-                <!-- daily summary: filled in MainPage.xaml.cs -->
+                <!-- daily summary filled from the code behind -->
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Daily Summary" Style="{StaticResource SectionTitle}" />
                     <Border Padding="20" Style="{StaticResource SummaryCard}">
@@ -41,7 +41,7 @@
                     </Border>
                 </VerticalStackLayout>
 
-                <!-- protein: filled in MainPage.xaml.cs -->
+                <!-- protein filled from the code behind -->
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Protein" Style="{StaticResource SectionTitle}" />
                     <Border Padding="20" Style="{StaticResource SummaryCard}">

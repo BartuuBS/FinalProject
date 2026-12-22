@@ -16,7 +16,7 @@
                     <Label Text="Track your daily nutrition" Style="{StaticResource MutedText}" />
                 </VerticalStackLayout>
 
-                <!-- nutrition summary: filled in NutritionPage.xaml.cs -->
+                <!-- nutrition summary filled from the code behind -->
                 <Border Style="{StaticResource SummaryCard}">
                     <VerticalStackLayout Spacing="6">
                         <Label Text="Today's Calories" Style="{StaticResource BaseLabel}" />
@@ -74,7 +74,7 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- today's food -->
+                <!-- food of today -->
                 <Label Text="Today's Food" Style="{StaticResource SectionTitle}" />
                 <VerticalStackLayout
                     x:Name="FoodList"

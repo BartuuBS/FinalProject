@@ -9,7 +9,7 @@ public partial class AppShell : Shell
     {
         InitializeComponent();
 
-        // ===== pages that need the database =====
+        // pages that need the database
         DashboardShellContent.ContentTemplate =
             new DataTemplate(() => new MainPage(repository));
 
@@ -18,8 +18,5 @@ public partial class AppShell : Shell
 
         WorkoutShellContent.ContentTemplate =
             new DataTemplate(() => new WorkoutPage(repository));
-
-        ProfileShellContent.ContentTemplate =
-            new DataTemplate(() => new ProfilePage(repository));
     }
 }

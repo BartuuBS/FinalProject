@@ -8,21 +8,21 @@ public partial class NutritionPage : ContentPage
 {
     private readonly IFitTrackRepository _repository;
 
-    // ===== constructor =====
+    // constructor
     public NutritionPage(IFitTrackRepository repository)
     {
         InitializeComponent();
         _repository = repository;
     }
 
-    // ===== runs every time the page is opened =====
+    // runs every time the page is opened
     protected override async void OnAppearing()
     {
         base.OnAppearing();
         await LoadFoodEntriesAsync();
     }
 
-    // ===== show today's food =====
+    // show the food of today
     private async Task LoadFoodEntriesAsync()
     {
         var allFoods = await _repository.GetFoodEntriesAsync();
@@ -50,7 +50,7 @@ public partial class NutritionPage : ContentPage
         }
     }
 
-    // ===== fill the calorie card at the top =====
+    // fill the calorie card at the top
     private async Task UpdateSummaryAsync(List<FoodEntry> todaysFoods)
     {
         double calories = todaysFoods.Sum(f => f.Calories);
@@ -58,7 +58,7 @@ public partial class NutritionPage : ContentPage
 
         var profile = await _repository.GetUserProfileAsync();
 
-        // no profile yet: there is no goal to compare with
+        // without a profile there is no goal to compare with
         if (profile == null)
         {
             CaloriesRemainingLabel.Text = "Set your goal in Profile";
@@ -73,7 +73,7 @@ public partial class NutritionPage : ContentPage
             CaloriesRemainingLabel.Text = $"{profile.CalorieGoal - calories:0.#} kcal remaining";
     }
 
-    // ===== one row of the list: text on the left, delete on the right =====
+    // one row of the list with text on the left and delete on the right
     private Grid CreateFoodRow(FoodEntry food)
     {
         var label = new Label
@@ -103,10 +103,10 @@ public partial class NutritionPage : ContentPage
         return row;
     }
 
-    // ===== delete button =====
+    // delete button
     private async Task DeleteFoodAsync(FoodEntry food)
     {
-        // 1. ask first, a deleted entry cannot be brought back
+        // ask first because a deleted entry cannot be brought back
         bool confirmed = await DisplayAlertAsync(
             "Delete",
             $"Delete {food.Name}?",
@@ -116,18 +116,18 @@ public partial class NutritionPage : ContentPage
         if (!confirmed)
             return;
 
-        // 2. delete from the database, then refresh the list
+        // delete from the database and refresh the list
         await _repository.DeleteFoodEntryAsync(food);
         await LoadFoodEntriesAsync();
     }
 
-    // ===== add food button =====
+    // add food button
     private async void OnAddFoodClicked(object? sender, EventArgs e)
     {
         string? foodName = FoodNameEntry.Text;
         string? meal = MealPicker.SelectedItem?.ToString();
 
-        // 1. check the inputs
+        // check the inputs
         if (string.IsNullOrWhiteSpace(meal))
         {
             await DisplayAlertAsync("Warning", "Please select a meal.", "OK");
@@ -146,7 +146,7 @@ public partial class NutritionPage : ContentPage
             return;
         }
 
-        // 2. save to the database
+        // save to the database
         var food = new FoodEntry
         {
             Name = foodName,
@@ -157,17 +157,17 @@ public partial class NutritionPage : ContentPage
         };
         await _repository.AddFoodEntryAsync(food);
 
-        // 3. refresh the list
+        // refresh the list
         await LoadFoodEntriesAsync();
 
-        // 4. clear the form
+        // clear the form
         FoodNameEntry.Text = "";
         CaloriesEntry.Text = "";
         ProteinEntry.Text = "";
         MealPicker.SelectedItem = null;
     }
 
-    // ===== text to number: accepts both 72.5 and 72,5 =====
+    // turn text into a number and accept both dot and comma
     private static bool TryReadNumber(string? text, out double number)
     {
         return double.TryParse(
@@ -176,7 +176,7 @@ public partial class NutritionPage : ContentPage
             out number);
     }
 
-    // ===== navbar buttons =====
+    // navbar buttons
     private async void OnHomeClicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("//MainPage");

@@ -3,6 +3,8 @@
     x:Class="BartuBaturSevindikFinalProject.Views.ProfilePage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BartuBaturSevindikFinalProject.ViewModels"
+    x:DataType="vm:ProfilePageViewModel"
     Title="Profile">
 
     <!-- main layout -->
@@ -23,23 +25,27 @@
                         <Label Text="Name" Style="{StaticResource CardText}" />
                         <Entry
                             x:Name="NameEntry"
+                            Text="{Binding Name}"
                             Placeholder="Your name"
                             Style="{StaticResource FormEntry}" />
                         <Label Text="Age" Style="{StaticResource CardText}" />
                         <Entry
                             x:Name="AgeEntry"
+                            Text="{Binding Age}"
                             Placeholder="Years"
                             Keyboard="Numeric"
                             Style="{StaticResource FormEntry}" />
                         <Label Text="Height" Style="{StaticResource CardText}" />
                         <Entry
                             x:Name="HeightEntry"
+                            Text="{Binding Height}"
                             Placeholder="cm"
                             Keyboard="Numeric"
                             Style="{StaticResource FormEntry}" />
                         <Label Text="Weight" Style="{StaticResource CardText}" />
                         <Entry
                             x:Name="WeightEntry"
+                            Text="{Binding Weight}"
                             Placeholder="kg"
                             Keyboard="Numeric"
                             Style="{StaticResource FormEntry}" />
@@ -54,11 +60,12 @@
                         <!-- suggest goals button -->
                         <Button
                             Text="Suggest Goals"
-                            Clicked="OnSuggestGoalsClicked"
+                            Command="{Binding SuggestGoalsCommand}"
                             Style="{StaticResource PrimaryButton}" />
                         <Label Text="Calorie goal" Style="{StaticResource CardText}" />
                         <Entry
                             x:Name="CalorieGoalEntry"
+                            Text="{Binding CalorieGoal}"
                             Placeholder="kcal"
                             Keyboard="Numeric"
                             Style="{StaticResource FormEntry}" />
@@ -66,6 +73,7 @@
                         <Label Text="Protein goal" Style="{StaticResource CardText}" />
                         <Entry
                             x:Name="ProteinGoalEntry"
+                            Text="{Binding ProteinGoal}"
                             Placeholder="g"
                             Keyboard="Numeric"
                             Style="{StaticResource FormEntry}" />
@@ -77,8 +85,14 @@
                 <Button
                     x:Name="SaveProfileButton"
                     Text="Save Profile"
-                    Clicked="OnSaveProfileClicked"
+                    Command="{Binding SaveCommand}"
                     Style="{StaticResource PrimaryButton}" />
+
+                <!-- status message for saved or error -->
+                <Label
+                    Text="{Binding StatusMessage}"
+                    HorizontalOptions="Center"
+                    Style="{StaticResource BaseLabel}" />
 
             </VerticalStackLayout>
         </ScrollView>
