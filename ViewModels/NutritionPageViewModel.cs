@@ -16,7 +16,7 @@ public partial class NutritionPageViewModel : ObservableObject
     // food of today that the list shows
     public ObservableCollection<FoodEntry> Foods { get; } = [];
 
-    // form fields that the page binds to
+    // form field
     [ObservableProperty]
     private string _foodName = "";
 
@@ -29,7 +29,6 @@ public partial class NutritionPageViewModel : ObservableObject
     [ObservableProperty]
     private string? _selectedMeal;
 
-    // calorie card at the top
     [ObservableProperty]
     private string _caloriesTotalText = "0 kcal";
 
@@ -39,7 +38,6 @@ public partial class NutritionPageViewModel : ObservableObject
     [ObservableProperty]
     private string _caloriesRemainingText = "";
 
-    // message under the form
     [ObservableProperty]
     private string _statusMessage = "";
 
@@ -60,7 +58,7 @@ public partial class NutritionPageViewModel : ObservableObject
             var allFoods = await _repository.GetFoodEntriesAsync();
             var todaysFoods = allFoods.Where(f => f.Date.Date == DateTime.Today);
 
-            // clear and refill the same collection so the screen notices
+            // clear and refill the same collection and update
             Foods.Clear();
             foreach (var food in todaysFoods)
             {
@@ -71,7 +69,6 @@ public partial class NutritionPageViewModel : ObservableObject
         }
         catch (SQLiteException ex)
         {
-            // simple message for the user and the detail for the developer
             StatusMessage = "Could not open your food list. Open this page again or restart the app.";
             Debug.WriteLine(ex);
         }
@@ -85,7 +82,6 @@ public partial class NutritionPageViewModel : ObservableObject
 
         var profile = await _repository.GetUserProfileAsync();
 
-        // without a profile there is no goal to compare with
         if (profile is null)
         {
             CaloriesRemainingText = "Set your goal in Profile";
@@ -104,7 +100,6 @@ public partial class NutritionPageViewModel : ObservableObject
     [RelayCommand]
     private async Task AddAsync()
     {
-        // check the inputs
         if (string.IsNullOrWhiteSpace(SelectedMeal))
         {
             StatusMessage = "Please select a meal.";
@@ -136,19 +131,16 @@ public partial class NutritionPageViewModel : ObservableObject
         }
         catch (SQLiteException ex)
         {
-            // simple message for the user and the detail for the developer
             StatusMessage = "Could not save your food. Please try again.";
             Debug.WriteLine(ex);
             return;
         }
 
-        // clear the form
         FoodName = "";
         Calories = "";
         Protein = "";
         SelectedMeal = null;
 
-        // refresh the list and the calorie card
         await LoadAsync();
     }
 
@@ -158,14 +150,12 @@ public partial class NutritionPageViewModel : ObservableObject
     {
         if (food is null)
             return;
-
         try
         {
             await _repository.DeleteFoodEntryAsync(food);
         }
         catch (SQLiteException ex)
         {
-            // simple message for the user and the detail for the developer
             StatusMessage = "Could not delete your food. Please try again.";
             Debug.WriteLine(ex);
             return;

@@ -22,21 +22,19 @@ public partial class WorkoutPage : ContentPage
         await _viewModel.LoadCommand.ExecuteAsync(null);
     }
 
-    // delete button of a row
     private async void OnDeleteClicked(object? sender, EventArgs e)
     {
         // find the exercise of the tapped row
         if (sender is not Button { CommandParameter: WorkoutEntry workout })
             return;
 
-        // ask first because a deleted entry cannot be brought back
+        // confirmation alert
         bool confirmed = await DisplayAlertAsync(
             "Delete",
             $"Delete {workout.ExerciseName}?",
             "Delete",
             "Cancel");
 
-        // the ViewModel does the real work
         if (confirmed)
             await _viewModel.DeleteCommand.ExecuteAsync(workout);
     }

@@ -104,6 +104,16 @@
         <Setter Property="HeightRequest" Value="48" />
     </Style>
  
+    <Style x:Key="FormSearchBar" TargetType="SearchBar">
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{StaticResource MidnightViolet}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource PlaceholderGray}" />
+        <Setter Property="CancelButtonColor" Value="{StaticResource MidnightViolet}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource PureWhite}" />
+        <Setter Property="HeightRequest" Value="48" />
+    </Style>
+ 
     <Style x:Key="FormPicker" TargetType="Picker">
         <Setter Property="FontFamily" Value="OpenSansRegular" />
         <Setter Property="FontSize" Value="14" />

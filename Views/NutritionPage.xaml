@@ -10,13 +10,11 @@
 
     <!-- main layout -->
     <Grid RowDefinitions="*,Auto">
-        <!-- the list scrolls the whole page and the form is its header -->
         <CollectionView
             Grid.Row="0"
             x:Name="FoodList"
             ItemsSource="{Binding Foods}">
 
-            <!-- everything above the list -->
             <CollectionView.Header>
                 <VerticalStackLayout Padding="22,24,22,10" Spacing="16">
 
@@ -88,7 +86,7 @@
                         </VerticalStackLayout>
                     </Border>
 
-                    <!-- status message for errors -->
+                    <!-- errors -->
                     <Label
                         Text="{Binding StatusMessage}"
                         HorizontalOptions="Center"
@@ -137,7 +135,7 @@
                 Text="Home Page"
                 Clicked="OnHomeClicked"
                 Style="{StaticResource NavButton}" />
-            <!-- divider line -->
+
             <BoxView Grid.Column="1" Style="{StaticResource NavDivider}" />
             <!-- nutrition button -->
             <Button
@@ -145,7 +143,7 @@
                 Text="Nutrition"
                 Clicked="OnNutritionClicked"
                 Style="{StaticResource NavButton}" />
-            <!-- divider line -->
+
             <BoxView Grid.Column="3" Style="{StaticResource NavDivider}" />
             <!-- workout button -->
             <Button

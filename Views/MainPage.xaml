@@ -116,7 +116,7 @@
                 Text="Nutrition"
                 Clicked="OnNutritionClicked"
                 Style="{StaticResource NavButton}" />
-            <!-- divider line -->
+
             <BoxView Grid.Column="3" Style="{StaticResource NavDivider}" />
             <!-- workout button -->
             <Button
@@ -124,7 +124,7 @@
                 Text="Workout"
                 Clicked="OnWorkoutClicked"
                 Style="{StaticResource NavButton}" />
-            <!-- divider line -->
+
             <BoxView Grid.Column="5" Style="{StaticResource NavDivider}" />
             <!-- profile button -->
             <Button

@@ -13,10 +13,13 @@ public partial class WorkoutPageViewModel : ObservableObject
 {
     private readonly IFitTrackRepository _repository;
 
-    // exercises of today that the list shows
+    // all exercises of today
+    private List<WorkoutEntry> _todaysWorkouts = [];
+
+    // exercises that the list shows after the search
     public ObservableCollection<WorkoutEntry> Workouts { get; } = [];
 
-    // form fields that the page binds to
+    // form fields
     [ObservableProperty]
     private string _exerciseName = "";
 
@@ -28,6 +31,14 @@ public partial class WorkoutPageViewModel : ObservableObject
 
     [ObservableProperty]
     private string _weight = "";
+
+    // text in the search bar
+    [ObservableProperty]
+    private string _searchText = "";
+
+    // text shown when the list is empty
+    [ObservableProperty]
+    private string _emptyText = "";
 
     // text on the green card
     [ObservableProperty]
@@ -52,23 +63,61 @@ public partial class WorkoutPageViewModel : ObservableObject
         try
         {
             var allWorkouts = await _repository.GetWorkoutEntriesAsync();
-            var todaysWorkouts = allWorkouts.Where(w => w.Date.Date == DateTime.Today);
+            _todaysWorkouts = allWorkouts
+                .Where(w => w.Date.Date == DateTime.Today)
+                .ToList();
 
-            // clear and refill the same collection so the screen notices
+            CountText = $"{_todaysWorkouts.Count} exercises";
+
+            // start with an empty list and fill it again
             Workouts.Clear();
-            foreach (var workout in todaysWorkouts)
-            {
-                Workouts.Add(workout);
-            }
-
-            CountText = $"{Workouts.Count} exercises";
+            ShowWorkouts();
         }
         catch (SQLiteException ex)
         {
-            // simple message for the user and the detail for the developer
             StatusMessage = "Could not open your exercises. Open this page again or restart the app.";
             Debug.WriteLine(ex);
         }
+    }
+
+    // runs every time the text in the search bar changes
+    partial void OnSearchTextChanged(string value)
+    {
+        ShowWorkouts();
+    }
+
+    // show only the exercises whose name contains the search text
+    private void ShowWorkouts()
+    {
+        string search = (SearchText ?? "").Trim();
+        int position = 0;
+
+        foreach (var workout in _todaysWorkouts)
+        {
+            // an empty search text matches every exercise
+            bool matches = workout.ExerciseName.Contains(
+                search, StringComparison.OrdinalIgnoreCase);
+
+            if (!matches)
+            {
+                Workouts.Remove(workout);
+                continue;
+            }
+
+            // add the row back if it was hidden
+            if (!Workouts.Contains(workout))
+                Workouts.Insert(position, workout);
+
+            position++;
+        }
+
+        // tell the user why the list is empty
+        if (_todaysWorkouts.Count == 0)
+            EmptyText = "No exercises added yet.";
+        else if (Workouts.Count == 0)
+            EmptyText = "No exercises found.";
+        else
+            EmptyText = "";
     }
 
     // add exercise button
@@ -102,7 +151,6 @@ public partial class WorkoutPageViewModel : ObservableObject
         }
         catch (SQLiteException ex)
         {
-            // simple message for the user and the detail for the developer
             StatusMessage = "Could not save your exercise. Please try again.";
             Debug.WriteLine(ex);
             return;
@@ -114,7 +162,8 @@ public partial class WorkoutPageViewModel : ObservableObject
         Reps = "";
         Weight = "";
 
-        // refresh the list and the counter
+        SearchText = "";
+
         await LoadAsync();
     }
 
@@ -131,7 +180,6 @@ public partial class WorkoutPageViewModel : ObservableObject
         }
         catch (SQLiteException ex)
         {
-            // simple message for the user and the detail for the developer
             StatusMessage = "Could not delete your exercise. Please try again.";
             Debug.WriteLine(ex);
             return;

@@ -10,7 +10,6 @@ public partial class MainPageViewModel : ObservableObject
 {
     private readonly IFitTrackRepository _repository;
 
-    // calorie card
     [ObservableProperty]
     private string _caloriesText = "0 kcal";
 
@@ -23,7 +22,7 @@ public partial class MainPageViewModel : ObservableObject
     [ObservableProperty]
     private string _caloriesRemainingText = "";
 
-    // protein card
+
     [ObservableProperty]
     private string _proteinText = "0 g";
 
@@ -36,7 +35,6 @@ public partial class MainPageViewModel : ObservableObject
     [ObservableProperty]
     private string _proteinRemainingText = "";
 
-    // message at the bottom of the page
     [ObservableProperty]
     private string _statusMessage = "";
 
@@ -54,7 +52,6 @@ public partial class MainPageViewModel : ObservableObject
 
         try
         {
-            // add up the food of today
             var allFoods = await _repository.GetFoodEntriesAsync();
             var todaysFoods = allFoods
                 .Where(f => f.Date.Date == DateTime.Today)
@@ -69,7 +66,6 @@ public partial class MainPageViewModel : ObservableObject
             // read the goals from the profile
             var profile = await _repository.GetUserProfileAsync();
 
-            // without a profile there is no goal to compare with
             if (profile is null)
             {
                 CalorieGoalText = "No goal yet";
@@ -90,7 +86,6 @@ public partial class MainPageViewModel : ObservableObject
         }
         catch (SQLiteException ex)
         {
-            // simple message for the user and the detail for the developer
             StatusMessage = "Could not open your daily summary. Open this page again or restart the app.";
             Debug.WriteLine(ex);
         }

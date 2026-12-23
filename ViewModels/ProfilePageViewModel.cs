@@ -11,13 +11,12 @@ namespace BartuBaturSevindikFinalProject.ViewModels;
 public partial class ProfilePageViewModel : ObservableObject
 {
     // numbers used for the goal suggestion
-    private const double ProteinPerKg = 1.6;     // grams of protein per kg of body weight
-    private const double ActivityFactor = 1.375; // light activity with a few workouts a week
+    private const double ProteinPerKg = 1.6;   
+    private const double ActivityFactor = 1.375;
 
     private readonly IFitTrackRepository _repository;
 
-    // form fields that the page binds to
-    // they are text because the user types text and we convert them when saving
+    // form fields
     [ObservableProperty]
     private string _name = "";
 
@@ -51,7 +50,6 @@ public partial class ProfilePageViewModel : ObservableObject
     private async Task LoadAsync()
     {
         StatusMessage = "";
-
         try
         {
             var profile = await _repository.GetUserProfileAsync();
@@ -59,7 +57,6 @@ public partial class ProfilePageViewModel : ObservableObject
             // leave the form empty if nothing is saved yet
             if (profile == null)
                 return;
-
             Name = profile.Name;
             Age = profile.Age.ToString();
             Height = profile.Height.ToString();
@@ -67,9 +64,9 @@ public partial class ProfilePageViewModel : ObservableObject
             CalorieGoal = profile.CalorieGoal.ToString();
             ProteinGoal = profile.ProteinGoal.ToString();
         }
+        // check for database
         catch (SQLiteException ex)
         {
-            // simple message for the user and the detail for the developer
             StatusMessage = "Could not open your profile. Open this page again or restart the app.";
             Debug.WriteLine(ex);
         }
@@ -79,7 +76,6 @@ public partial class ProfilePageViewModel : ObservableObject
     [RelayCommand]
     private void SuggestGoals()
     {
-        // check the inputs we need
         if (!int.TryParse(Age, out int age) ||
             !TryReadNumber(Height, out double height) ||
             !TryReadNumber(Weight, out double weight) ||
@@ -90,8 +86,6 @@ public partial class ProfilePageViewModel : ObservableObject
         }
 
         // calories the body burns at rest with the Mifflin St Jeor formula
-        // the formula adds 5 for men and subtracts 161 for women
-        // we do not ask for sex so we subtract the middle value 78
         double restingCalories = 10 * weight + 6.25 * height - 5 * age - 78;
 
         // calculate the goals and round the calories to the nearest 10
@@ -136,13 +130,10 @@ public partial class ProfilePageViewModel : ObservableObject
         try
         {
             await _repository.SaveUserProfileAsync(profile);
-
-            // tell the user
             StatusMessage = "Your profile has been saved.";
         }
         catch (SQLiteException ex)
         {
-            // simple message for the user and the detail for the developer
             StatusMessage = "Could not save your profile. Please try again.";
             Debug.WriteLine(ex);
         }
