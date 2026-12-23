@@ -1,9 +1,11 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Globalization;
 using BartuBaturSevindikFinalProject.Models;
 using BartuBaturSevindikFinalProject.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using SQLite;
 
 namespace BartuBaturSevindikFinalProject.ViewModels;
 
@@ -47,17 +49,26 @@ public partial class WorkoutPageViewModel : ObservableObject
     {
         StatusMessage = "";
 
-        var allWorkouts = await _repository.GetWorkoutEntriesAsync();
-        var todaysWorkouts = allWorkouts.Where(w => w.Date.Date == DateTime.Today);
-
-        // clear and refill the same collection so the screen notices
-        Workouts.Clear();
-        foreach (var workout in todaysWorkouts)
+        try
         {
-            Workouts.Add(workout);
-        }
+            var allWorkouts = await _repository.GetWorkoutEntriesAsync();
+            var todaysWorkouts = allWorkouts.Where(w => w.Date.Date == DateTime.Today);
 
-        CountText = $"{Workouts.Count} exercises";
+            // clear and refill the same collection so the screen notices
+            Workouts.Clear();
+            foreach (var workout in todaysWorkouts)
+            {
+                Workouts.Add(workout);
+            }
+
+            CountText = $"{Workouts.Count} exercises";
+        }
+        catch (SQLiteException ex)
+        {
+            // simple message for the user and the detail for the developer
+            StatusMessage = "Could not open your exercises. Open this page again or restart the app.";
+            Debug.WriteLine(ex);
+        }
     }
 
     // add exercise button
@@ -84,7 +95,18 @@ public partial class WorkoutPageViewModel : ObservableObject
             Weight = weight,
             Date = DateTime.Now
         };
-        await _repository.AddWorkoutEntryAsync(workout);
+
+        try
+        {
+            await _repository.AddWorkoutEntryAsync(workout);
+        }
+        catch (SQLiteException ex)
+        {
+            // simple message for the user and the detail for the developer
+            StatusMessage = "Could not save your exercise. Please try again.";
+            Debug.WriteLine(ex);
+            return;
+        }
 
         // clear the form
         ExerciseName = "";
@@ -103,7 +125,18 @@ public partial class WorkoutPageViewModel : ObservableObject
         if (workout is null)
             return;
 
-        await _repository.DeleteWorkoutEntryAsync(workout);
+        try
+        {
+            await _repository.DeleteWorkoutEntryAsync(workout);
+        }
+        catch (SQLiteException ex)
+        {
+            // simple message for the user and the detail for the developer
+            StatusMessage = "Could not delete your exercise. Please try again.";
+            Debug.WriteLine(ex);
+            return;
+        }
+
         await LoadAsync();
     }
 

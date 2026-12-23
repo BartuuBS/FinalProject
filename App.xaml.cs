@@ -1,4 +1,6 @@
-﻿using BartuBaturSevindikFinalProject.Services;
+﻿using System.Diagnostics;
+using BartuBaturSevindikFinalProject.Services;
+using SQLite;
 
 namespace BartuBaturSevindikFinalProject;
 
@@ -23,7 +25,15 @@ public partial class App : Application
 
     private async Task InitializeAppAsync(Window window)
     {
-        await _repository.InitializeAsync();
+        try
+        {
+            await _repository.InitializeAsync();
+        }
+        catch (SQLiteException ex)
+        {
+            // open the app anyway because each page shows its own error message
+            Debug.WriteLine(ex);
+        }
 
         window.Page = new AppShell();
     }

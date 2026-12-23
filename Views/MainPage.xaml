@@ -86,6 +86,13 @@
                             Style="{StaticResource PrimaryButton}" />
                     </Grid>
                 </VerticalStackLayout>
+
+                <!-- status message for errors -->
+                <Label
+                    Text="{Binding StatusMessage}"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    Style="{StaticResource BaseLabel}" />
             </VerticalStackLayout>
         </ScrollView>
 

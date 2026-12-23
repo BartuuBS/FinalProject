@@ -1,8 +1,10 @@
+using System.Diagnostics;
 using System.Globalization;
 using BartuBaturSevindikFinalProject.Models;
 using BartuBaturSevindikFinalProject.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using SQLite;
 
 namespace BartuBaturSevindikFinalProject.ViewModels;
 
@@ -50,18 +52,27 @@ public partial class ProfilePageViewModel : ObservableObject
     {
         StatusMessage = "";
 
-        var profile = await _repository.GetUserProfileAsync();
+        try
+        {
+            var profile = await _repository.GetUserProfileAsync();
 
-        // leave the form empty if nothing is saved yet
-        if (profile == null)
-            return;
+            // leave the form empty if nothing is saved yet
+            if (profile == null)
+                return;
 
-        Name = profile.Name;
-        Age = profile.Age.ToString();
-        Height = profile.Height.ToString();
-        Weight = profile.Weight.ToString();
-        CalorieGoal = profile.CalorieGoal.ToString();
-        ProteinGoal = profile.ProteinGoal.ToString();
+            Name = profile.Name;
+            Age = profile.Age.ToString();
+            Height = profile.Height.ToString();
+            Weight = profile.Weight.ToString();
+            CalorieGoal = profile.CalorieGoal.ToString();
+            ProteinGoal = profile.ProteinGoal.ToString();
+        }
+        catch (SQLiteException ex)
+        {
+            // simple message for the user and the detail for the developer
+            StatusMessage = "Could not open your profile. Open this page again or restart the app.";
+            Debug.WriteLine(ex);
+        }
     }
 
     // suggest goals button
@@ -121,10 +132,20 @@ public partial class ProfilePageViewModel : ObservableObject
             CalorieGoal = calorieGoal,
             ProteinGoal = proteinGoal
         };
-        await _repository.SaveUserProfileAsync(profile);
 
-        // tell the user
-        StatusMessage = "Your profile has been saved.";
+        try
+        {
+            await _repository.SaveUserProfileAsync(profile);
+
+            // tell the user
+            StatusMessage = "Your profile has been saved.";
+        }
+        catch (SQLiteException ex)
+        {
+            // simple message for the user and the detail for the developer
+            StatusMessage = "Could not save your profile. Please try again.";
+            Debug.WriteLine(ex);
+        }
     }
 
     // turn text into a number and accept both dot and comma

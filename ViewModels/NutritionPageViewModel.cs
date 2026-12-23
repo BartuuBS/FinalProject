@@ -1,9 +1,11 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Globalization;
 using BartuBaturSevindikFinalProject.Models;
 using BartuBaturSevindikFinalProject.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using SQLite;
 
 namespace BartuBaturSevindikFinalProject.ViewModels;
 
@@ -53,17 +55,26 @@ public partial class NutritionPageViewModel : ObservableObject
     {
         StatusMessage = "";
 
-        var allFoods = await _repository.GetFoodEntriesAsync();
-        var todaysFoods = allFoods.Where(f => f.Date.Date == DateTime.Today);
-
-        // clear and refill the same collection so the screen notices
-        Foods.Clear();
-        foreach (var food in todaysFoods)
+        try
         {
-            Foods.Add(food);
-        }
+            var allFoods = await _repository.GetFoodEntriesAsync();
+            var todaysFoods = allFoods.Where(f => f.Date.Date == DateTime.Today);
 
-        await UpdateSummaryAsync();
+            // clear and refill the same collection so the screen notices
+            Foods.Clear();
+            foreach (var food in todaysFoods)
+            {
+                Foods.Add(food);
+            }
+
+            await UpdateSummaryAsync();
+        }
+        catch (SQLiteException ex)
+        {
+            // simple message for the user and the detail for the developer
+            StatusMessage = "Could not open your food list. Open this page again or restart the app.";
+            Debug.WriteLine(ex);
+        }
     }
 
     // fill the calorie card
@@ -118,7 +129,18 @@ public partial class NutritionPageViewModel : ObservableObject
             Meal = SelectedMeal,
             Date = DateTime.Now
         };
-        await _repository.AddFoodEntryAsync(food);
+
+        try
+        {
+            await _repository.AddFoodEntryAsync(food);
+        }
+        catch (SQLiteException ex)
+        {
+            // simple message for the user and the detail for the developer
+            StatusMessage = "Could not save your food. Please try again.";
+            Debug.WriteLine(ex);
+            return;
+        }
 
         // clear the form
         FoodName = "";
@@ -137,7 +159,18 @@ public partial class NutritionPageViewModel : ObservableObject
         if (food is null)
             return;
 
-        await _repository.DeleteFoodEntryAsync(food);
+        try
+        {
+            await _repository.DeleteFoodEntryAsync(food);
+        }
+        catch (SQLiteException ex)
+        {
+            // simple message for the user and the detail for the developer
+            StatusMessage = "Could not delete your food. Please try again.";
+            Debug.WriteLine(ex);
+            return;
+        }
+
         await LoadAsync();
     }
 

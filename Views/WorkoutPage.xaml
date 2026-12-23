@@ -79,6 +79,7 @@
                     <Label
                         Text="{Binding StatusMessage}"
                         HorizontalOptions="Center"
+                        HorizontalTextAlignment="Center"
                         Style="{StaticResource BaseLabel}" />
 
                     <!-- exercises of today -->
