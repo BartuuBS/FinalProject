@@ -95,13 +95,17 @@
 
                     <!-- food of today -->
                     <Label Text="Today's Food" Style="{StaticResource SectionTitle}" />
+
+                    <!-- search by food name -->
+                    <SearchBar
+                        x:Name="FoodSearchBar"
+                        Text="{Binding SearchText}"
+                        Placeholder="Search food"
+                        Style="{StaticResource FormSearchBar}" />
+
+                    <Label Text="{Binding EmptyText}" Style="{StaticResource MutedText}" />
                 </VerticalStackLayout>
             </CollectionView.Header>
-
-            <!-- shown when the list is empty -->
-            <CollectionView.EmptyView>
-                <Label Text="No food entries yet." Margin="22,0" Style="{StaticResource MutedText}" />
-            </CollectionView.EmptyView>
 
             <!-- one row of the list -->
             <CollectionView.ItemTemplate>

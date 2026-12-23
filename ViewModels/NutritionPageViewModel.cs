@@ -13,7 +13,10 @@ public partial class NutritionPageViewModel : ObservableObject
 {
     private readonly IFitTrackRepository _repository;
 
-    // food of today that the list shows
+    // all food of today
+    private List<FoodEntry> _todaysFoods = [];
+
+    // food that the list shows after the search
     public ObservableCollection<FoodEntry> Foods { get; } = [];
 
     // form field
@@ -28,6 +31,14 @@ public partial class NutritionPageViewModel : ObservableObject
 
     [ObservableProperty]
     private string? _selectedMeal;
+
+    // text in the search bar
+    [ObservableProperty]
+    private string _searchText = "";
+
+    // text shown when the list is empty
+    [ObservableProperty]
+    private string _emptyText = "";
 
     [ObservableProperty]
     private string _caloriesTotalText = "0 kcal";
@@ -56,14 +67,13 @@ public partial class NutritionPageViewModel : ObservableObject
         try
         {
             var allFoods = await _repository.GetFoodEntriesAsync();
-            var todaysFoods = allFoods.Where(f => f.Date.Date == DateTime.Today);
+            _todaysFoods = allFoods
+                .Where(f => f.Date.Date == DateTime.Today)
+                .ToList();
 
-            // clear and refill the same collection and update
+            // start with an empty list and fill it again
             Foods.Clear();
-            foreach (var food in todaysFoods)
-            {
-                Foods.Add(food);
-            }
+            ShowFoods();
 
             await UpdateSummaryAsync();
         }
@@ -74,10 +84,50 @@ public partial class NutritionPageViewModel : ObservableObject
         }
     }
 
-    // fill the calorie card
+    // runs every time the text in the search bar changes
+    partial void OnSearchTextChanged(string value)
+    {
+        ShowFoods();
+    }
+
+    // show only the food whose name contains the search text
+    private void ShowFoods()
+    {
+        string search = (SearchText ?? "").Trim();
+        int position = 0;
+
+        foreach (var food in _todaysFoods)
+        {
+            // an empty search text matches every food
+            bool matches = food.Name.Contains(
+                search, StringComparison.OrdinalIgnoreCase);
+
+            if (!matches)
+            {
+                Foods.Remove(food);
+                continue;
+            }
+
+            // add the row back if it was hidden
+            if (!Foods.Contains(food))
+                Foods.Insert(position, food);
+
+            position++;
+        }
+
+        // tell the user why the list is empty
+        if (_todaysFoods.Count == 0)
+            EmptyText = "No food entries yet.";
+        else if (Foods.Count == 0)
+            EmptyText = "No food found.";
+        else
+            EmptyText = "";
+    }
+
+    // fill the calorie card with all food of today even during a search
     private async Task UpdateSummaryAsync()
     {
-        double total = Foods.Sum(f => f.Calories);
+        double total = _todaysFoods.Sum(f => f.Calories);
         CaloriesTotalText = $"{total:0.#} kcal";
 
         var profile = await _repository.GetUserProfileAsync();
@@ -140,6 +190,8 @@ public partial class NutritionPageViewModel : ObservableObject
         Calories = "";
         Protein = "";
         SelectedMeal = null;
+
+        SearchText = "";
 
         await LoadAsync();
     }
